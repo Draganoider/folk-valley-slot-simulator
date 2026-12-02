@@ -12,7 +12,7 @@
   "python": {
     "paths": ["tools/"],
     "stdlib_only": true,
-    "extra_imports": {}
+    "extra_imports": {"tools/art/": ["PIL"]}
   },
   "key_in_url_globs": ["*.py", "*.js", "*.cjs", "*.mjs", "*.jsx", "*.ts", "*.tsx", "*.html"],
   "html_link_dirs": ["docs/"],

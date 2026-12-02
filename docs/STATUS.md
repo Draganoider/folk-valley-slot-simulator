@@ -41,6 +41,8 @@ See [`PLAN.md`](PLAN.md) for what each milestone means.
 
 - Open from DR-013: the 2,500× cap is effectively unreachable (about 10⁻¹⁶ per spin).
   Whether a reachable top prize matters is the owner's call.
-- Milestone 4: the `broken`-level ComfyUI trial (DR-015) waits for the owner's key in `.env`.
+- Milestone 4, art, animation and audio: the `broken` art's method is settled (DR-016, with
+  the scripts in [`tools/art/comfy/`](../tools/art/comfy/README.md)). The riders' master sheets,
+  symbols, rigs, held frames and audio are next.
 
 ## Groundwork beside the milestones

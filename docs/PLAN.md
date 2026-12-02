@@ -469,3 +469,37 @@ replaced it.
   inpainting Codex's image through ComfyUI on degenerator (DR-009's fallback), under the
   owner's own gate client. Revisit with Spine-style mesh deformation (DR-007's upgrade path)
   if playtests say the rig reads as paper.
+
+### DR-016 — Open fractures are edited on degenerator: Qwen-Image-Edit adds the wound, FLUX.2 klein the detail
+
+- **Status:** accepted, 2026-12-02; settles how DR-009's `broken` art is made
+- **Context:** DR-015 found that Codex accepts `broken` prompts but never draws a deformity.
+  A trial on the owner's ComfyUI server (degenerator, RTX 4070 SUPER, 12 GB) compared
+  Z-Image Turbo inpainting, Z-Image from text, a geometric warp healed by Z-Image and by
+  Qwen-Image-Edit, Qwen-Image-Edit on the whole image and on an upscaled crop, a 2 MP Qwen
+  detail pass, and FLUX.2 klein edits and from-text close-ups. A search of Civitai and
+  Hugging Face found no injury model worth installing. The owner judged every round by eye.
+  The detail is in [`findings.md`](findings.md).
+- **Decision:**
+  - **A closed break is Codex alone:** the rider holding a bruised arm. The owner preferred
+    Codex's own image to every edited version.
+  - **An open fracture is a close-up card**, not a change to the full rider frame. A Codex
+    base, then Qwen-Image-Edit 2511 (full model, 25 steps) adds the fracture on an upscaled
+    crop, then FLUX.2 klein 4B edits that crop for detail. The scripts and the recipe are in
+    [`tools/art/comfy/`](../tools/art/comfy/README.md), and the prompts in
+    [`art/prompts/`](art/prompts/injury-open-fracture.md).
+  - The models are the `folk-valley` pack on degenerator, used under the owner's own gate
+    key, which lives only in the ignored `.env`. Both models are Apache-2.0; each image's
+    provenance entry names Codex and both models.
+- **Alternatives:** Z-Image Turbo, rejected: it never bent the arm and drew bone as a sticker.
+  A warp before repainting, rejected: the bend read, but every repaint looked waxy or flat.
+  Qwen's 8-step Lightning, rejected for final art as too flat. A 2 MP Qwen detail pass,
+  rejected because it gave the bone a cartoon joint knob. klein from text alone, rejected
+  for a look that drifted from the rest of the art. Injury LoRAs from Civitai and Hugging
+  Face, rejected: none shows fractures, most target anime base models, and several forbid
+  using their images.
+- **Consequences:** The `broken` beat of the timeline becomes a close-up card after the cut,
+  then the patch-up (DR-015's held frames), and the Mild gore setting swaps it out (DR-009).
+  Each `broken` image needs degenerator, about 2 minutes of card time, and a person picking
+  among seeds, so they are made deliberately, not in bulk. Revisit if Codex starts drawing
+  deformities, or if a better open model appears.

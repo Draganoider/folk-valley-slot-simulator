@@ -186,3 +186,32 @@ person repeat every failure.
   the cut. Codex will not draw a clear deformity on request. What would change my mind:
   a playtest that reads the rig as paper even with the fixes, or a part sheet method that
   keeps volume (three-quarter parts or mesh bends).
+
+### 2026-12-02 — Making open-fracture art on degenerator (judged by eye)
+
+- **What:** DR-016's trial. Base: Codex's Kerb with a small forearm cut. Every image was
+  judged by the owner; the files are in the ignored `art-source/comfy-trial/`.
+- **Z-Image Turbo** (inpainting at 0.85 and on an upscaled crop at 0.65, and text to image):
+  never bent the arm, drew bone as a flat sticker, and from text gave photos, not paintings.
+  About 6–12 s an image.
+- **A geometric warp of the forearm, then a repaint:** the bend read, but Z-Image left waxy
+  skin and a smeared shirt; Qwen-Image-Edit repaired the shirt and skin cleanly, but its
+  bone and blood stayed sticker-like. The owner rejected every bent-arm edit in favour of
+  Codex's original.
+- **Qwen-Image-Edit 2511** (folk-valley pack, int8): on the whole image, Lightning at 8 steps,
+  it painted the forearm as a flat sleeve. On an upscaled crop, full model at 25 steps and
+  cfg 4, it drew a convincing painted open fracture, about 100 s an image, fitting in 10.7 GB
+  of the 21 GB RAM limit with no out-of-memory kill. 3 of 10 variants pleased the owner most;
+  2 others redrew the whole arm, which only works as a close-up.
+- **A 2 MP, 40-step Qwen detail pass:** more texture, but gave some bones a joint knob. About
+  280 s an image.
+- **FLUX.2 klein 4B** (already on the server): editing the chosen crops gave the best detail
+  in the painted style, about 5 s an image once loaded (250–280 s when swapping in from
+  Qwen). From text alone it was the most graphic but drifted from the art style.
+- **The model search** (Civitai and Hugging Face APIs): no open-fracture model; injury LoRAs
+  are for anime base models (Illustrious, Pony, SD 1.5) and show cuts, bruises or arrow
+  wounds; several grant no right to use their images; the one realistic Flux.1 gore LoRA is
+  non-commercial horror.
+- **What it means:** an edit model on a tight crop does what neither Codex nor a text-to-image
+  model would; klein is worth keeping as the detail pass. What would change it: Codex drawing
+  deformities, or an Apache-licensed model trained on injuries.

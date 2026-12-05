@@ -6,7 +6,8 @@
     ]
   },
   "include": [
-    "src/worker/node"
+    "src/worker/node",
+    "scripts"
   ],
   "exclude": []
 }

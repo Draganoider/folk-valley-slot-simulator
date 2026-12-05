@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "defaults": {
+    "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+    "license": "Original to this repository, MIT (DR-004)",
+    "generator": "Codex CLI image tool"
+  },
+  "assets": []
+}

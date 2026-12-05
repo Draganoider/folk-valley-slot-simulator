@@ -357,6 +357,14 @@ but a sharper upscaler is worth comparing in milestone 4.
 
 ## 7. Pipeline: from `art-source/` to `src/assets/`
 
+> **Built in milestone 4.** The script is `npm run assets` (Node and `sharp`, as proposed in
+> step 4), driven by `scripts/assets/manifest.json`. The how-to, with the manifest's fields,
+> each family's preparation and the file names the game looks for, is
+> [`../art/README.md`](../art/README.md). Two changes from this proposal: `rule8` takes the
+> engine's level names (`none`, `scuffed`, `bleeding`, `broken`, `patched-up`) rather than
+> numbers, since DR-009 added a level; and the script, not a person, writes each file's
+> provenance entry from the manifest.
+
 ```text
 brief → prompt → generate (art-source/) → review (rules 7 and 8, style) → prepare (script)
       → WebP in src/assets/ → provenance entry → hygiene check → commit

@@ -43,6 +43,9 @@ See [`PLAN.md`](PLAN.md) for what each milestone means.
   Whether a reachable top prize matters is the owner's call.
 - Milestone 4, art, animation and audio: the `broken` art's method is settled (DR-016, with
   the scripts in [`tools/art/comfy/`](../tools/art/comfy/README.md)). The riders' master sheets,
-  symbols, rigs, held frames and audio are next.
+  symbols, rigs, held frames and audio are next. Audio is researched in
+  [`research/audio.md`](research/audio.md), with a proposed decision record awaiting the
+  owner's listening and taste calls (generated foley from Stable Audio 3, synthesized cues,
+  music from ACE-Step 1.5, one AAC file per sound, played from the timeline).
 
 ## Groundwork beside the milestones

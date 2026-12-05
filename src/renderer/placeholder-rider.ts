@@ -1,11 +1,13 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
 import type { RiderId } from '../engine';
 import type { RiderView } from './view';
 
 /**
  * Draws the rider for one moment. The placeholder below is a box-and-circle figure on a
  * line; DR-015's cut-out rig replaces it in milestone 4 by implementing the same interface
- * and playing `view.clip` (the clip id and its progress) instead of moving shapes.
+ * and playing `view.clip` (the clip id and its progress) instead of moving shapes. Until the
+ * rig runtime exists, a rider whose atlas has a `standee` frame (a whole neutral figure) is
+ * drawn as that picture, moved like the placeholder; a rider without one keeps the shapes.
  */
 export interface RiderLayer {
   readonly container: Container;
@@ -22,6 +24,12 @@ export interface Lane {
   readonly jump: number;
 }
 
+/** The standee picture of a rider, once its atlas has loaded; null keeps the placeholder figure. */
+export type StandeeLookup = (rider: RiderId) => Texture | null;
+
+/** How tall the standee is drawn, in stage pixels: the placeholder figure's height and a bit. */
+const STANDEE_HEIGHT = 110;
+
 const RIDER_COLOUR: { readonly [R in RiderId]: number } = {
   gramps: 0xc2410c,
   kerb: 0x1d4ed8,
@@ -34,12 +42,17 @@ export class PlaceholderRider implements RiderLayer {
   private readonly track = new Graphics();
   private readonly figure = new Container();
   private readonly body = new Graphics();
+  private readonly standee = new Sprite();
   private readonly label: Text;
 
-  constructor(private readonly lane: Lane) {
+  constructor(
+    private readonly lane: Lane,
+    private readonly standeeOf: StandeeLookup = () => null,
+  ) {
     this.label = new Text({ text: '', style: { fill: 0xfde047, fontSize: 26, fontFamily: 'system-ui, sans-serif', fontWeight: '800', stroke: { color: 0x111827, width: 5 } } });
     this.label.anchor.set(0.5, 1);
-    this.figure.addChild(this.body);
+    this.standee.visible = false;
+    this.figure.addChild(this.body, this.standee);
     this.container.addChild(this.track, this.figure, this.label);
   }
 
@@ -62,6 +75,18 @@ export class PlaceholderRider implements RiderLayer {
 
     const g = this.body;
     g.clear();
+    const art = this.standeeOf(view.rider);
+    this.standee.visible = art !== null;
+    if (art !== null) {
+      // Feet on the ground, like the placeholder; the frame's anchor is ignored for a standee.
+      this.standee.texture = art;
+      this.standee.anchor.set(0.5, 1);
+      this.standee.scale.set(STANDEE_HEIGHT / art.height);
+      this.label.text = view.label;
+      this.label.position.set(Math.min(right, Math.max(left, x)), y - STANDEE_HEIGHT - 16);
+      this.label.alpha = view.alpha;
+      return;
+    }
     const colour = RIDER_COLOUR[view.rider] ?? 0x9ca3af;
     // Wheels or deck, body, head: about 90 px tall, pivoting at the feet.
     g.roundRect(-34, -12, 68, 10, 4).fill(0x111827);

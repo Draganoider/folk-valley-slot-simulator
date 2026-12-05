@@ -215,3 +215,29 @@ person repeat every failure.
 - **What it means:** an edit model on a tight crop does what neither Codex nor a text-to-image
   model would; klein is worth keeping as the detail pass. What would change it: Codex drawing
   deformities, or an Apache-licensed model trained on injuries.
+
+### 2026-12-05 — The audio spike: sizes, decoding and Stable Audio 3 on degenerator
+
+- **What:** for [`research/audio.md`](research/audio.md). Five sounds synthesized offline
+  from fixed formulas (numpy, 48 kHz mono, a 12 s stereo ambience loop) and three generated
+  with Stable Audio 3 Medium on degenerator (the official ComfyUI template: 8 steps, LCM,
+  cfg 1; FLAC out, 44.1 kHz stereo), each encoded with FFmpeg as Vorbis q3, Opus and AAC.
+  Scripts and files in the ignored `.scratch/audio/`.
+- **Sizes (KB):** UI click 0.04 s: Vorbis 3.7, Opus 48 0.9, AAC 96 1.7. Reel stop 0.18 s:
+  4.4, 1.2, 3.4. Win chime 0.75 s: 6.8, 6.7, 10.5. Synth bail cut 1.05 s: 10.1, 7.0, 11.0.
+  Generated skate bail 2.97 s: Vorbis 36.9, Opus 64 17.8, AAC 128 49.1. BMX landing 2.51 s:
+  32.8, 16.7, 42.0. Valley ambience 12 s: 158.0, 83.7, 197.8. Stereo AAC at 128 kbps is
+  about 16.5 KB a second, so DR-001's 1 MB holds about 60 s of music.
+- **Runtime synthesis:** three effects as Web Audio graphs are 2,130 bytes of source, 583
+  minified and gzipped, and render offline in 8 ms.
+- **Decoding:** all 25 files decoded with `decodeAudioData` in the app's embedded Chromium
+  156. Vorbis came back about 3 ms short; AAC and Opus at the exact length. Safari and
+  Firefox were not tested. Chromium's embedded browser started an `AudioContext` as
+  `running` without a gesture, unlike Chrome's documented policy, so a test there proves
+  nothing about autoplay.
+- **Stable Audio 3 Medium:** 6.6 s for the first job and 2.1 s each after, through the gate
+  with Folk Valley's key, the card otherwise idle. Integrated loudness −21.6, −25.0 and
+  −30.3 LUFS (peaks −2.9, −0.2, −9.9 dBFS); each one-shot ends in a second or more of
+  near-silence. Not yet judged by ear.
+- **What it means:** size is no obstacle in any format; generated sounds need a trim and a
+  loudness pass; quality is the open question. What would change it: the owner's listening.

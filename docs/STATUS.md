@@ -42,7 +42,11 @@ See [`PLAN.md`](PLAN.md) for what each milestone means.
 - Open from DR-013: the 2,500× cap is effectively unreachable (about 10⁻¹⁶ per spin).
   Whether a reachable top prize matters is the owner's call.
 - Milestone 4, art, animation and audio: the `broken` art's method is settled (DR-016, with
-  the scripts in [`tools/art/comfy/`](../tools/art/comfy/README.md)). The riders' master sheets,
-  symbols, rigs, held frames and audio are next.
+  the scripts in [`tools/art/comfy/`](../tools/art/comfy/README.md)). The asset pipeline is
+  built: `npm run assets` prepares symbols, scene plates, cards, tiles and rider atlases from
+  `art-source/` and writes their provenance, and the scene draws each file as soon as it
+  ships, with the placeholders standing in for what has not ([`art/README.md`](art/README.md)).
+  No art has shipped yet. The riders' master sheets, symbols, part sheets, held frames, the
+  rig runtime and its clips, and audio are next.
 
 ## Groundwork beside the milestones

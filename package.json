@@ -23,7 +23,8 @@
     "simulate": "tsx src/worker/node/cli.ts",
     "analyse": "tsx src/worker/node/analyse.ts",
     "analyse:panel": "tsx src/worker/node/panel-report.ts",
-    "verify:long": "tsx src/worker/node/verify-long.ts"
+    "verify:long": "tsx src/worker/node/verify-long.ts",
+    "assets": "tsx scripts/assets/cli.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
@@ -31,6 +32,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",

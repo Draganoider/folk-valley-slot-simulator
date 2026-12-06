@@ -1,11 +1,13 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
+import type { HeldFrameKey } from './asset-catalogue';
 import type { CardTone, CardView } from './view';
 
 /**
  * Draws the information card for one moment: the injury, the patch-up, the Scar Card,
- * the Session's beats and the closing card. The placeholder is a labelled panel; in
- * milestone 4 DR-015's painted held frames replace the panel for every card with a
- * `heldFrame`, keyed by its rider, level, injury and `bloodHidden`, under the same interface.
+ * the Session's beats and the closing card. The placeholder is a labelled panel. DR-015's
+ * painted held frames replace the panel for every card with a `heldFrame` whose painting
+ * has shipped, looked up by its rider, level, injury and `bloodHidden` (`asset-catalogue.ts`);
+ * every other card keeps the panel.
  */
 export interface CardLayer {
   readonly container: Container;
@@ -19,18 +21,28 @@ const TONE: { readonly [T in CardTone]: { fill: number; edge: number } } = {
   hurt: { fill: 0x3f1d1d, edge: 0xfca5a5 },
 };
 
+/** The painted held frame for a card, once loaded; null keeps the panel. */
+export type HeldFrameLookup = (key: HeldFrameKey) => Texture | null;
+
 const W = 560;
+/** The held frame's height on the 600 px stage, leaving room for the title and lines under it. */
+const PAINTING_H = 400;
 const H = 300;
 
 export class PlaceholderCard implements CardLayer {
   readonly container = new Container();
   private readonly shade = new Graphics();
   private readonly panel = new Graphics();
+  private readonly painting = new Sprite();
   private readonly title: Text;
   private readonly lines: Text;
   private readonly tag: Text;
 
-  constructor(private readonly width: number, private readonly height: number) {
+  constructor(
+    private readonly width: number,
+    private readonly height: number,
+    private readonly heldFrameOf: HeldFrameLookup = () => null,
+  ) {
     const font = 'system-ui, sans-serif';
     this.title = new Text({ text: '', style: { fill: 0xf9fafb, fontSize: 46, fontFamily: font, fontWeight: '800' } });
     this.lines = new Text({ text: '', style: { fill: 0xe5e7eb, fontSize: 24, fontFamily: font, align: 'center', lineHeight: 34 } });
@@ -38,7 +50,9 @@ export class PlaceholderCard implements CardLayer {
     this.title.anchor.set(0.5, 0);
     this.lines.anchor.set(0.5, 0);
     this.tag.anchor.set(0.5, 0);
-    this.container.addChild(this.shade, this.panel, this.title, this.lines, this.tag);
+    this.painting.anchor.set(0.5, 0);
+    this.painting.visible = false;
+    this.container.addChild(this.shade, this.panel, this.painting, this.title, this.lines, this.tag);
   }
 
   draw(view: CardView | null): void {
@@ -52,6 +66,13 @@ export class PlaceholderCard implements CardLayer {
 
     this.shade.clear();
     this.shade.rect(0, 0, this.width, this.height).fill({ color: 0x000000, alpha: 0.55 });
+
+    const art = view.heldFrame === null ? null : this.heldFrameOf(view.heldFrame);
+    this.painting.visible = art !== null;
+    if (art !== null) {
+      this.drawPainting(view, art);
+      return;
+    }
 
     const g = this.panel;
     g.clear();
@@ -81,5 +102,31 @@ export class PlaceholderCard implements CardLayer {
     this.lines.position.set(cx, top + 104);
     this.tag.text = view.friendFilming ? '● REC  ·  friend filming' : '';
     this.tag.position.set(cx, top + H + 6);
+  }
+
+  /** The held frame: the painting held still, its title and lines under it, inside the phone for the closing card. */
+  private drawPainting(view: CardView, art: Texture): void {
+    const cx = this.width / 2;
+    const top = 24;
+    const height = PAINTING_H;
+    const width = (art.width / art.height) * height;
+    this.painting.texture = art;
+    this.painting.scale.set(height / art.height);
+    this.painting.position.set(cx, top);
+
+    const g = this.panel;
+    g.clear();
+    if (view.friendFilming) {
+      g.roundRect(cx - width / 2 - 18, top - 14, width + 36, height + 150, 30).fill(0x0b0b0b).stroke({ width: 4, color: 0x6b7280 });
+      g.circle(cx - width / 2 - 2, top + 2, 6).fill(0xef4444);
+    }
+    g.roundRect(cx - width / 2 - 4, top - 4, width + 8, height + 8, 10).stroke({ width: 4, color: TONE[view.tone].edge });
+
+    this.title.text = view.title;
+    this.title.position.set(cx, top + height + 10);
+    this.lines.text = view.lines.join('  ·  ');
+    this.lines.position.set(cx, top + height + 64);
+    this.tag.text = view.friendFilming ? '● REC  ·  friend filming' : '';
+    this.tag.position.set(cx, top + height + 104);
   }
 }

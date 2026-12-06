@@ -1,12 +1,13 @@
-import { Application, Container, Graphics, Text } from 'pixi.js';
+import { Application, Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
 import { PlaceholderCard, type CardLayer } from './placeholder-card';
 import { PlaceholderRider, type RiderLayer } from './placeholder-rider';
 import { placeholderFor, SPIN_CYCLE, WILD_REEL } from './placeholder-symbols';
 import { SceneRecorder, type Scene, type SceneSnapshot } from './scene';
+import { shippedCatalogue, TextureStore } from './textures';
 import { SPIN_PERIOD, type SceneView } from './view';
 
 /**
- * The reel scene in PixiJS 8 (DR-007), with placeholder art. It draws one `SceneView` per
+ * The reel scene in PixiJS 8 (DR-007). It draws one `SceneView` per
  * frame and keeps no timers or tweens: every position, fade and flash comes from the view,
  * which is a pure function of the timeline and the time. So the presentation player owns
  * time, and turbo, skip and seek are exact.
@@ -15,6 +16,11 @@ import { SPIN_PERIOD, type SceneView } from './view';
  * the information card (`CardLayer`), then the caption, Session bar, win line and meters.
  * The rider and the card are the milestone 4 seams (DR-015): rig clips and painted held
  * frames replace the placeholder layers without touching the rest.
+ *
+ * Art (`textures.ts`): the scene plate behind everything, the symbol pictures, the riders'
+ * standees and the held frames are used wherever the file has shipped and loaded; anything
+ * missing is drawn as its placeholder, so the game works with no art, some, or all of it.
+ * A texture that finishes loading redraws the last view, so art appears without a new spin.
  */
 
 const WIDTH = 960;
@@ -32,6 +38,10 @@ const METER_Y = GRID_BOTTOM + 44;
 const SETTLE_DROP = 22;
 
 const BACKGROUND = 0x1f2a24;
+/** Behind a symbol picture: the cell, dark, so the painting reads. */
+const ART_CELL = 0x16201b;
+/** The empty border inside a cell around a symbol picture. */
+const ART_INSET = 8;
 const SPINNING = 0x2f3b35;
 const HIGHLIGHT = 0xffffff;
 const KICKER_EDGE = 0xfacc15;
@@ -42,6 +52,7 @@ const FONT = 'system-ui, sans-serif';
 interface Cell {
   readonly root: Container;
   readonly box: Graphics;
+  readonly art: Sprite;
   readonly label: Text;
 }
 
@@ -49,6 +60,11 @@ export class PixiScene implements Scene {
   private readonly cells: Cell[][] = [];
   private readonly columns: Container[] = [];
   private readonly grid = new Container();
+  private readonly plate = new Sprite();
+  private readonly textures: TextureStore;
+  private readonly resolution: number;
+  private lastView: SceneView | null = null;
+  private redrawQueued = false;
   private readonly rider: RiderLayer;
   private readonly flash = new Graphics();
   private readonly card: CardLayer;
@@ -65,7 +81,10 @@ export class PixiScene implements Scene {
 
   private constructor(private readonly app: Application) {
     const stage = app.stage;
-    stage.addChild(this.grid);
+    this.resolution = app.renderer.resolution;
+    this.textures = new TextureStore(shippedCatalogue(), () => this.queueRedraw());
+    this.plate.visible = false;
+    stage.addChild(this.plate, this.grid);
     for (let reel = 0; reel < REELS; reel++) {
       const column = new Container();
       column.position.set(GRID_X + reel * (CELL_W + GAP), GRID_Y);
@@ -74,20 +93,26 @@ export class PixiScene implements Scene {
         const root = new Container();
         root.position.set(0, row * (CELL_H + GAP));
         const box = new Graphics();
+        const art = new Sprite();
+        art.anchor.set(0.5);
+        art.position.set(CELL_W / 2, CELL_H / 2);
+        art.visible = false;
         const label = new Text({ text: '', style: { fill: 0xf9fafb, fontSize: 24, fontFamily: FONT, fontWeight: '700' } });
         label.anchor.set(0.5);
         label.position.set(CELL_W / 2, CELL_H / 2);
-        root.addChild(box, label);
+        root.addChild(box, art, label);
         column.addChild(root);
-        cells.push({ root, box, label });
+        cells.push({ root, box, art, label });
       }
       this.grid.addChild(column);
       this.columns.push(column);
       this.cells.push(cells);
     }
 
-    this.rider = new PlaceholderRider({ left: GRID_X, right: GRID_X + GRID_W, ground: GRID_BOTTOM - 14, jump: 240 });
-    this.card = new PlaceholderCard(WIDTH, HEIGHT);
+    this.rider = new PlaceholderRider({ left: GRID_X, right: GRID_X + GRID_W, ground: GRID_BOTTOM - 14, jump: 240 }, (rider) =>
+      this.textures.frame(rider, 'standee'),
+    );
+    this.card = new PlaceholderCard(WIDTH, HEIGHT, (key) => this.textures.texture(this.textures.catalogue.card(key)));
     stage.addChild(this.rider.container, this.flash, this.card.container);
 
     this.caption = new Text({ text: 'Press Spin to play', style: { fill: 0xf9fafb, fontSize: 26, fontFamily: FONT, fontWeight: '600' } });
@@ -140,6 +165,12 @@ export class PixiScene implements Scene {
 
   render(view: SceneView): void {
     this.recorder.record(view);
+    this.lastView = view;
+    this.paint(view);
+  }
+
+  private paint(view: SceneView): void {
+    this.drawPlate(view.session !== null);
     this.caption.text = view.caption;
     this.drawReels(view);
     this.rider.draw(view.rider);
@@ -172,14 +203,48 @@ export class PixiScene implements Scene {
   }
 
   destroy(): void {
-    this.app.destroy(true, { children: true });
+    this.textures.destroy();
+    // Textures belong to Pixi's asset cache, shared with the next scene (StrictMode makes two).
+    this.app.destroy(true, { children: true, texture: false, textureSource: false });
+  }
+
+  /** A texture loaded: draw the last view again once this tick's loads have settled. */
+  private queueRedraw(): void {
+    if (this.redrawQueued) return;
+    this.redrawQueued = true;
+    queueMicrotask(() => {
+      this.redrawQueued = false;
+      if (this.lastView === null) this.drawIdle();
+      else this.paint(this.lastView);
+    });
+  }
+
+  /** The valley behind everything: the Session's dusk plate while a Session is on, the base plate otherwise. */
+  private drawPlate(session: boolean): void {
+    const pixels = WIDTH * this.resolution;
+    const catalogue = this.textures.catalogue;
+    const url = (session ? catalogue.scene('valley-session', pixels) : null) ?? catalogue.scene('valley-base', pixels);
+    const texture = this.textures.texture(url);
+    this.plate.visible = texture !== null;
+    if (texture === null) return;
+    this.plate.texture = texture;
+    // Cover the stage, centred: the 16:9 plate loses a little at the sides of the 16:10 stage.
+    const scale = Math.max(WIDTH / texture.width, HEIGHT / texture.height);
+    this.plate.scale.set(scale);
+    this.plate.position.set((WIDTH - texture.width * scale) / 2, (HEIGHT - texture.height * scale) / 2);
+  }
+
+  private symbolArt(symbol: string): Texture | null {
+    return this.textures.texture(this.textures.catalogue.symbol(symbol, CELL_W * this.resolution));
   }
 
   private drawIdle(): void {
+    this.drawPlate(false);
     for (const column of this.cells) {
       for (const cell of column) {
         cell.box.clear();
         cell.box.roundRect(0, 0, CELL_W, CELL_H, 14).fill(SPINNING);
+        cell.art.visible = false;
         cell.label.text = '';
       }
     }
@@ -202,6 +267,7 @@ export class PixiScene implements Scene {
         const cell = this.cells[reel]![row]!;
         const symbol = reelView?.symbols?.[row];
         cell.box.clear();
+        cell.art.visible = false;
         if (reelView === undefined || symbol === undefined) {
           // Spinning: a blurred column of labels scrolling by the view's offset.
           const offset = reelView?.spinOffset ?? 0;
@@ -216,10 +282,18 @@ export class PixiScene implements Scene {
         const look = reelView.wild ? WILD_REEL : placeholderFor(symbol);
         const on = lit.has(`${reel},${row}`);
         const kicker = view.kicker !== null && view.kicker.reel === reel && view.kicker.row === row && !reelView.wild;
-        cell.box.roundRect(0, 0, CELL_W, CELL_H, 14).fill({ color: look.fill, alpha: anyWin && !on ? 0.35 : 1 });
+        const art = this.symbolArt(reelView.wild ? 'wild' : symbol);
+        cell.box.roundRect(0, 0, CELL_W, CELL_H, 14).fill({ color: art === null ? look.fill : ART_CELL, alpha: anyWin && !on ? 0.35 : 1 });
+        if (art !== null) {
+          cell.art.texture = art;
+          cell.art.scale.set(Math.min((CELL_W - 2 * ART_INSET) / art.width, (CELL_H - 2 * ART_INSET) / art.height));
+          cell.art.alpha = anyWin && !on ? 0.5 : 1;
+          cell.art.visible = true;
+        }
         if (on) cell.box.roundRect(3, 3, CELL_W - 6, CELL_H - 6, 12).stroke({ width: 6, color: HIGHLIGHT });
         else if (kicker) cell.box.roundRect(3, 3, CELL_W - 6, CELL_H - 6, 12).stroke({ width: 4, color: KICKER_EDGE });
-        cell.label.text = look.label;
+        // The picture replaces the label; the DOM still names every symbol for screen readers.
+        cell.label.text = art === null ? look.label : '';
         cell.label.style.fill = look.text;
         cell.label.alpha = anyWin && !on ? 0.5 : 1;
         cell.label.y = CELL_H / 2;

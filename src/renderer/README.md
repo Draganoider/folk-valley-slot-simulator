@@ -2,8 +2,11 @@
 
 PixiJS 8 ([`docs/PLAN.md`](../../docs/PLAN.md), DR-007), mounted by
 [`src/ui/SceneHost.tsx`](../ui/SceneHost.tsx) into a div; React never renders Pixi objects.
-Placeholder art only: symbols are coloured, labelled rectangles, the rider is a box-and-circle
-figure and every card is a labelled panel until milestone 4.
+Art is used piece by piece as it ships (milestone 4): each symbol, the scene plate, each
+held frame and each rider's standee is drawn from its file in `src/assets/` when that file
+exists, and as its placeholder when it does not: a coloured, labelled rectangle, a
+box-and-circle figure, a labelled panel. [`docs/art/README.md`](../../docs/art/README.md)
+lists the file names the scene looks for.
 
 | File | Owns |
 |---|---|
@@ -13,6 +16,8 @@ figure and every card is a labelled panel until milestone 4.
 | [`placeholder-rider.ts`](placeholder-rider.ts) | `RiderLayer` and its placeholder figure: the seam for DR-015's rig clips |
 | [`placeholder-card.ts`](placeholder-card.ts) | `CardLayer` and its placeholder panel: the seam for DR-015's painted held frames |
 | [`placeholder-symbols.ts`](placeholder-symbols.ts) | The colour and label of each symbol, and the labels a spinning reel scrolls through |
+| [`asset-catalogue.ts`](asset-catalogue.ts) | Which shipped file to use for a symbol, plate, held frame or rider, or null for the placeholder. Pure, tested in Node |
+| [`textures.ts`](textures.ts) | `TextureStore`: lists `src/assets/` through Vite at build time and loads each texture on first use |
 
 ## How a spin is drawn
 
@@ -65,6 +70,17 @@ scrolling, no settle drop and no jump arc: poses fade in place.
 - **Held frames.** `CardView.heldFrame` names the still to show after the cut (rider, level,
   injury id, `bloodHidden`). A held-frame layer implements `CardLayer` and shows the painting,
   with only a camera move, for every card that has one; the others keep a plain panel.
+
+## Art and its fallback
+
+`textures.ts` asks Vite for every WebP under `src/assets/` (and each rider's frame map) at
+build time, so the scene knows what exists without a request. A lookup returns null until
+its texture has loaded, and the scene draws the placeholder meanwhile; when a texture
+arrives, the scene draws the last view again, so art appears without waiting for a spin.
+A load that fails keeps the placeholder and logs a warning. Under gore Mild a held frame
+is shown only if a `-mild` card was made for it, otherwise the placeholder panel, which
+draws no blood (DR-009). The cut-out rig runtime does not exist yet, so a rider atlas is
+used only for its `standee` frame, moved like the placeholder figure.
 
 ## Snapshot
 

@@ -181,7 +181,7 @@ the official ComfyUI template on degenerator, saved as FLAC: 6.6 s for the first
 for each after. The spectrograms show what the prompts asked for, impact clusters and a
 decaying clatter, but each one-shot ends in a second or more of near-silence, and loudness
 ranges from −21.6 to −30.3 LUFS. So generated sounds need a trim and a loudness pass before
-shipping, which a build script does anyway. **Whether they sound good enough is a listening
+shipping, which the asset script does anyway. **Whether they sound good enough is a listening
 judgement**: the spike page has every take next to the synthesized ones (open question 1).
 
 The request goes through the gate with Folk Valley's own key, as DR-016's image edits do.
@@ -224,7 +224,7 @@ its style is a taste call (open question 3).
 
 Generated music does not loop on its own. The loop point needs choosing at a bar line and the
 seam needs a crossfade, or the seam can be repainted: ACE-Step and Stable Audio 3 both
-continue and inpaint audio. That belongs in the build script, with the loop points stored
+continue and inpaint audio. That belongs in the asset script, with the loop points stored
 beside the file so the sink can loop the buffer exactly. Prompts describe instruments, tempo
 and mood, never a named artist, song or game.
 
@@ -393,11 +393,13 @@ not settle how good anything sounds, which only listening can.
   - **Music is generated with ACE-Step 1.5** (MIT) on degenerator as instrumental loops of at
     most about 60 s, in a style the owner chooses; Stable Audio 3 is the second candidate.
     Prompts never name an artist, a song or a game.
-  - **One build script** in `tools/audio/` turns every source in an ignored `audio-source/`
-    folder into a trimmed, loudness-normalised AAC `.m4a` under `src/assets/audio/`, with its
-    loop points beside it, and writes each provenance entry: the tool and model, the prompt
-    and seed or the library id and author, and the licence. Generated files are labelled as
-    generated.
+  - **Audio is a family in the asset pipeline** (`npm run assets`, [`../art/README.md`](../art/README.md)):
+    originals under the ignored `art-source/audio/`, one manifest entry per sound with its
+    trim, loudness target and loop points, and the script writing a trimmed,
+    loudness-normalised AAC `.m4a` under `src/assets/audio/`, its provenance entry (the tool
+    and model, the prompt and seed or the library id and author, and the licence) and the lock.
+    Each generated sound has a prompt record, as generated art does, and is labelled as
+    generated. Synthesized cues are rendered from recipes the script runs.
   - **Playback**: a pure cue map from timeline events in `src/audio/`, a director that reads
     the player's frames and stays silent for events a skip passed over, and an injectable
     `AudioSink` with a Web Audio implementation in the app and a recording one in tests.
@@ -414,8 +416,9 @@ not settle how good anything sounds, which only listening can.
   before 18.4 matters. howler.js, rejected as more than one format and a small sink need.
 - **Consequences:** Audio depends on degenerator, like the `broken` art (DR-016); the
   `folk-valley` ComfyUI pack gains Stable Audio 3 and ACE-Step 1.5, a change in degenerator-lab
-  with the owner's approval. `audio-source/` joins the forbidden list in `tools/ci/config.json`
-  as `art-source/` is. The build script needs FFmpeg on the machine that runs it, not in CI.
+  with the owner's approval. The asset script gains an audio family and needs FFmpeg on the
+  machine that prepares audio; without the originals (a fresh clone, CI) it skips them as it
+  skips art, so CI needs no FFmpeg.
   The spin's cost is an input to the audio module, so the timeline format does not change.
   Revisit if the generated takes do not pass the owner's ear, or if a future Safari baseline
   lets Ogg replace AAC.

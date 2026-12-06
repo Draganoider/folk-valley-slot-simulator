@@ -2,7 +2,7 @@
 
 Master-sheet candidates for Zip, made 2026-12-05 for the owner to choose from (DR-008: each rider's master sheet is accepted first, and every later image of the rider is edited from it). Originals: `art-source/riders/rider-zip-master/rider-zip-master-vN.png` with `prompt-N.md` beside each; side-by-side contact sheet: `art-source/riders/contact-zip.png`. `art-source/` is gitignored, so this record is the trail.
 
-**Status:** candidates; the owner has not picked one yet. When one is picked, its descriptor block below becomes Zip's canon and is pasted unchanged into every later prompt for Zip.
+**Status:** approved by the owner on 2026-12-06: v2, as edited in round 2. Its descriptor block below (with the round-2 change for that candidate, if any) is Zip's canon and is pasted into every later prompt for Zip; the symbol and part-sheet records say where it was adjusted to match an edit.
 
 - **Model:** Codex CLI image tool (`codex-image` skill), `gpt-6.1-sol`, low effort; native 1536 × 1024
 - **Date:** 2026-12-05
@@ -14,7 +14,7 @@ Master-sheet candidates for Zip, made 2026-12-05 for the owner to choose from (D
 | Candidate | Prompt | Review |
 |---|---|---|
 | v1 | prompt-1 + edit | Strong adult build; hair and stubble only clearly ginger after the edit. Runner-up. |
-| v2 | prompt-2 + edit | **Recommended.** Ginger hair, stubble and freckles read best; the bare arm also shows in the close-ups; unmistakably adult. Half-closed smirk in the front view. |
+| v2 | prompt-2 + edit | **Approved.** Ginger hair, stubble and freckles read best; the bare arm also shows in the close-ups; unmistakably adult. Half-closed smirk in the front view. |
 | v3 | prompt-3 + edit | Close-ups are cropped above the bare shoulder; the buzz cut stays faint under the helmet. |
 
 - Round 1 drew the side view with a sleeve on the near arm in all three candidates. Expect this to come back in later prompts too: say which arm is bare in every view.

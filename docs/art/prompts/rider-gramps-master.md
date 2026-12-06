@@ -2,7 +2,7 @@
 
 Master-sheet candidates for Gramps, made 2026-12-05 for the owner to choose from (DR-008: each rider's master sheet is accepted first, and every later image of the rider is edited from it). Originals: `art-source/riders/rider-gramps-master/rider-gramps-master-vN.png` with `prompt-N.md` beside each; side-by-side contact sheet: `art-source/riders/contact-gramps.png`. `art-source/` is gitignored, so this record is the trail.
 
-**Status:** candidates; the owner has not picked one yet. When one is picked, its descriptor block below becomes Gramps's canon and is pasted unchanged into every later prompt for Gramps.
+**Status:** approved by the owner on 2026-12-06: v4, then its helmet edited into the brief's retro open-face shape (`rider-gramps-master-v4b.png`; v4 kept). Its descriptor block below (with the round-2 change for that candidate, if any) is Gramps's canon and is pasted into every later prompt for Gramps; the symbol and part-sheet records say where it was adjusted to match an edit.
 
 - **Model:** Codex CLI image tool (`codex-image` skill), `gpt-6.1-sol`, low effort; native 1536 × 1024
 - **Date:** 2026-12-05
@@ -16,10 +16,10 @@ Master-sheet candidates for Gramps, made 2026-12-05 for the owner to choose from
 | v1 | prompt-1 | Gaunt and heavily lined; reads nearer 60 than 55. Head tube looks plain. |
 | v2 | prompt-2 + edit | Lean, slightly younger face than v1. A faint scratch shape is left on the head tube after the edit. |
 | v3 | prompt-3 + edit | Lean, but the face reads mid-50s. Clean frame after the edit. Runner-up. |
-| v4 | prompt-4 (sturdier build) + edit | **Recommended.** Sturdier chest and forearms, a fuller face, so he reads as a fit mid-50s rider rather than an old man. Clean frame after the edit. |
+| v4 | prompt-4 (sturdier build) + edit | **Approved.** Sturdier chest and forearms, a fuller face, so he reads as a fit mid-50s rider rather than an old man. Clean frame after the edit. |
 | v5 | prompt-5 (smoother skin) + edit | Much like v1 to v3 despite the change; still lean. |
 
-- The helmet came back as a vented skate-style shell, not the retro open-face shape the brief names. Fix that on the chosen sheet with an edit if it matters.
+- Every candidate drew the helmet as a vented skate-style shell, not the retro open-face shape the brief names; v4b fixes it on the approved sheet.
 - Shin guards cover the knees, which helps the rig at the knee joint.
 
 ## Prompt
@@ -60,9 +60,14 @@ USE: master reference sheet. Every later image of Gramps (rig parts cut from it,
 
 ## Edits
 
-Follow-up edits (`codex-image.sh edit`, resuming the candidate's own Codex session), applied to v2, v3, v4 and v5, each in its own resumed session: their bikes had a faint painted emblem on the head tube, unreadable but badge-like (rule 7).
+Follow-up edits (`codex-image.sh edit`, resuming the candidate's own Codex session), applied to v2, v3, v4 and v5, each in its own resumed session (the first: their bikes had a faint painted emblem on the head tube, unreadable but badge-like, rule 7); the second to the approved v4 only, after the owner's review, giving v4b.
 
 ```text
 Edit this sheet; keep everything not mentioned exactly as it is (same man, face, helmet, clothes, pads, bike, layout, background and painting style).
 On the bike, remove the small emblem or badge painted on the head tube (the short front tube under the handlebars): make the head tube plain chipped faded orange paint like the rest of the frame. The frame must carry no emblem, badge, decal, logo or lettering anywhere.
+```
+
+```text
+Edit this sheet; keep everything not mentioned exactly as it is (same man, face, beard, clothes, pads, tape, bike, layout, background and painting style).
+Change his helmet, in all three full-body views and all three close-ups, into a retro open-face BMX helmet: a smooth, deeper round shell with NO vent holes that comes down over the ears and covers the back of the head, a padded rim around the face opening, three small press studs above the brow where a visor could clip on (no visor fitted), and a worn strap under the chin. Same worn off-white colour with old scuffs and chips; plain, no stickers, no stripes, no text. No visor, no peak, no chin bar. The helmet must look the same in every view.
 ```

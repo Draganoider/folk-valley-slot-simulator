@@ -2,7 +2,7 @@
 
 Master-sheet candidates for Kerb, made 2026-12-05 for the owner to choose from (DR-008: each rider's master sheet is accepted first, and every later image of the rider is edited from it). Originals: `art-source/riders/rider-kerb-master/rider-kerb-master-vN.png` with `prompt-N.md` beside each; side-by-side contact sheet: `art-source/riders/contact-kerb.png`. `art-source/` is gitignored, so this record is the trail.
 
-**Status:** candidates; the owner has not picked one yet. When one is picked, its descriptor block below becomes Kerb's canon and is pasted unchanged into every later prompt for Kerb.
+**Status:** approved by the owner on 2026-12-06: v3, unchanged. Its descriptor block below (with the round-2 change for that candidate, if any) is Kerb's canon and is pasted into every later prompt for Kerb; the symbol and part-sheet records say where it was adjusted to match an edit.
 
 - **Model:** Codex CLI image tool (`codex-image` skill), `gpt-6.1-sol`, low effort; native 1536 × 1024
 - **Date:** 2026-12-05
@@ -15,7 +15,7 @@ Master-sheet candidates for Kerb, made 2026-12-05 for the owner to choose from (
 |---|---|---|
 | v1 | prompt-1 | Very close to the spike sheet; the board is a shade off true profile. |
 | v2 | prompt-2 | Hands sit close to the jeans, which is harder to cut for the rig. |
-| v3 | prompt-3 | **Recommended.** Closest to the spike sheet, so the spike's poses and parts still match her; arms clear of the body; clean expressions. |
+| v3 | prompt-3 | **Approved.** Closest to the spike sheet, so the spike's poses and parts still match her; arms clear of the body; clean expressions. |
 
 - Her shoes have the shape of a generic canvas high-top, with no ankle patch, stripe or lettering (checked at full size).
 

@@ -2,7 +2,7 @@
 
 Master-sheet candidates for Dot, made 2026-12-05 for the owner to choose from (DR-008: each rider's master sheet is accepted first, and every later image of the rider is edited from it). Originals: `art-source/riders/rider-dot-master/rider-dot-master-vN.png` with `prompt-N.md` beside each; side-by-side contact sheet: `art-source/riders/contact-dot.png`. `art-source/` is gitignored, so this record is the trail.
 
-**Status:** candidates; the owner has not picked one yet. When one is picked, its descriptor block below becomes Dot's canon and is pasted unchanged into every later prompt for Dot.
+**Status:** approved by the owner on 2026-12-06: v4, then its bike edited into a short flatland frame with a slammed seat (`rider-dot-master-v4b.png`; v4 kept). The bars in the bike view are drawn a little front-on; the rig's bars part is drawn in side profile. Its descriptor block below (with the round-2 change for that candidate, if any) is Dot's canon and is pasted into every later prompt for Dot; the symbol and part-sheet records say where it was adjusted to match an edit.
 
 - **Model:** Codex CLI image tool (`codex-image` skill), `gpt-6.1-sol`, low effort; native 1536 × 1024
 - **Date:** 2026-12-05
@@ -16,10 +16,10 @@ Master-sheet candidates for Dot, made 2026-12-05 for the owner to choose from (D
 | v1 | prompt-1 | Clean and consistent, but skin reads medium brown rather than dark brown; smooth pegs. |
 | v2 | prompt-2 | Same skin-tone miss as v1. |
 | v3 | prompt-3 | Same skin-tone miss as v1. |
-| v4 | prompt-4 (deeper skin tone) | **Recommended.** Matches the brief's dark brown skin; knurled pegs; clear expressions. |
+| v4 | prompt-4 (deeper skin tone) | **Approved.** Matches the brief's dark brown skin; knurled pegs; clear expressions. |
 | v5 | prompt-5 (deeper skin tone) | Right skin tone, but the handlebars are drawn end-on in the bike view. |
 
-- The bike reads as a standard street BMX with a high seat rather than a short flatland frame. Pegs are present on both axles.
+- Every candidate drew the bike as a standard street BMX with a high seat rather than a short flatland frame; v4b fixes it on the approved sheet. Pegs are present on both axles.
 
 ## Prompt
 
@@ -55,4 +55,13 @@ LIGHT: soft warm key light from the upper left, the same direction on every view
 BACKGROUND: flat plain light warm grey (#D9D4CC), perfectly even, no gradient, no scenery, no panel borders, no text, no labels, no numbers.
 SHAPE: landscape 3:2.
 USE: master reference sheet. Every later image of Dot (rig parts cut from it, reel symbols, held frames, injury cards) is edited from it, so face, costume, colours and vehicle must be identical in every view, with clean edges against the background.
+```
+
+## Edits
+
+Follow-up edits (`codex-image.sh edit`, resuming the candidate's own Codex session), applied to the approved v4 only, after the owner's review, giving v4b.
+
+```text
+Edit this sheet; keep everything not mentioned exactly as it is (same woman, face, locs, helmet, jacket, trousers, shoes, close-ups, layout, background and painting style).
+Change only her bike in the bike view at the bottom right into a short flatland BMX, still in clean side profile: a compact bruise-plum (#6B3F5E) frame with a noticeably shorter top tube and shorter wheelbase than a street BMX, the seat slammed right down onto the frame (low, almost no seat post showing), straight-ish chrome bars with black grips, black tyres, and four knurled steel pegs: one on each side of both the front and the rear axle, the two near-side pegs fully visible and the two far-side pegs peeking out behind the wheels. No stickers, no decals, no badge, no text.
 ```

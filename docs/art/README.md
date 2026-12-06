@@ -136,7 +136,7 @@ that decision is then written in the manifest, not assumed by the code.
 Riders move as cut-out rigs (DR-007, DR-015): painted parts in an atlas, a skeleton that
 places them, and clips that move the skeleton. The runtime is in
 [`src/renderer/rig/`](../../src/renderer/rig/) and its
-[README section](../../src/renderer/README.md#the-riders-rigs-dr-015) says how a rider beat
+[README section](../../src/renderer/README.md#the-riders-rigs-dr-015-dr-017) says how a rider beat
 picks and plays a clip. A rig and its clips are JSON under
 `src/renderer/rig/data/<rider>/`, committed like code: they hold no art.
 

@@ -14,6 +14,7 @@ lists the file names the scene looks for.
 | [`scene.ts`](scene.ts) | The `Scene` interface, `SceneSnapshot`, `SceneRecorder`, and `createNullScene` for when WebGL cannot start |
 | [`pixi-scene.ts`](pixi-scene.ts) | `PixiScene`: the 5×3 grid, caption, Session bar, win line and meter, Scar Card meter, flash |
 | [`rig/`](rig/) | DR-015's cut-out rig: skeletons and clips as JSON, the pose solver, and `RigRider`, the `RiderLayer` the scene uses (below) |
+| [`trick-lift.ts`](trick-lift.ts) | How high each trick leaves the ground, by discipline with per-trick overrides: flatland stays down |
 | [`placeholder-rider.ts`](placeholder-rider.ts) | `RiderLayer`, and the figure for a rider without a rig: its atlas's standee, or a box-and-circle figure |
 | [`placeholder-card.ts`](placeholder-card.ts) | `CardLayer` and its placeholder panel: the seam for DR-015's painted held frames |
 | [`placeholder-symbols.ts`](placeholder-symbols.ts) | The colour and label of each symbol, and the labels a spinning reel scrolls through |
@@ -63,7 +64,7 @@ What each event looks like, as placeholders for now:
 Under reduced motion the timeline's motion beats are short, and the view has no flash, no
 scrolling, no settle drop and no jump arc: poses fade in place.
 
-## The riders' rigs (DR-015)
+## The riders' rigs (DR-015, DR-017)
 
 `RiderView.clip` names what a rider beat plays (`approach`, the trick id, `land`, the bail's
 `animationId`), its progress from 0 to 1, and `still` under reduced motion. A bail's progress
@@ -88,7 +89,8 @@ the rider's `idle`, and a rig without one holds its rest pose. Under reduced mot
 shows its clip's `still` pose, faded as the placeholder was.
 
 **What moves what.** The view still places the rider along the lane and lifts them through
-the jump; the clip does everything else, flips included, so the view's whole-figure
+the jump, as high as [`trick-lift.ts`](trick-lift.ts) says for the rider's discipline and trick
+(flatland stays on the ground); the clip does everything else, flips included, so the view's whole-figure
 `rotation` (the placeholder's spin) is not used by the rig. The clip's keys are progress,
 not seconds, so turbo, skip and any seek land on exactly the pose that playing there would.
 

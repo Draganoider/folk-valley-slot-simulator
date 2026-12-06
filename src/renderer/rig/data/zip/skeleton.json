@@ -1,7 +1,7 @@
 {
   "version": 1,
   "rider": "zip",
-  "height": 200,
+  "height": 188,
   "artScale": 0.6666666666666666,
   "bones": [
     {
@@ -17,14 +17,14 @@
     {
       "name": "deck-whip",
       "parent": "scooter",
-      "x": 64,
-      "y": -10
+      "x": 64.4,
+      "y": -13.7
     },
     {
       "name": "deck",
       "parent": "deck-whip",
-      "x": -64,
-      "y": 10
+      "x": -64.4,
+      "y": 13.7
     },
     {
       "name": "wheel-rear",
@@ -45,41 +45,43 @@
     {
       "name": "bars",
       "parent": "scooter",
-      "x": 64,
-      "y": -10
+      "x": 64.4,
+      "y": -13.7
     },
     {
       "name": "hand-target-far",
       "parent": "bars",
-      "y": -85
+      "x": 0.1,
+      "y": -62.3
     },
     {
       "name": "hand-target-near",
       "parent": "bars",
-      "y": -85
+      "x": 0.1,
+      "y": -62.3
     },
     {
       "name": "wheel-front",
       "parent": "scooter",
-      "x": 64
+      "x": 65.5
     },
     {
       "name": "hips",
       "parent": "root",
       "x": -6,
-      "y": -108
+      "y": -94
     },
     {
       "name": "torso",
       "parent": "hips",
-      "rot": 20
+      "rot": 32
     },
     {
       "name": "head",
       "parent": "torso",
       "x": 3,
       "y": -57,
-      "rot": -14
+      "rot": -24
     },
     {
       "name": "arm-upper-far",
@@ -242,8 +244,8 @@
     },
     {
       "name": "bars",
-      "box": [8, 100],
-      "anchor": [0.5, 0.87]
+      "box": [6.7, 80],
+      "anchor": [0.456, 0.803]
     },
     {
       "name": "wheel",

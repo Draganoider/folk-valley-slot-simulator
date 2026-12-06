@@ -17,14 +17,14 @@
     {
       "name": "frame-whip",
       "parent": "bike",
-      "x": 85,
-      "y": -43
+      "x": 86.6,
+      "y": -37.1
     },
     {
       "name": "frame",
       "parent": "frame-whip",
-      "x": -85,
-      "y": 43
+      "x": -86.6,
+      "y": 37.1
     },
     {
       "name": "wheel-rear",
@@ -45,21 +45,21 @@
     {
       "name": "bars",
       "parent": "bike",
-      "x": 85,
-      "y": -43,
-      "rot": -11
+      "x": 86.6,
+      "y": -37.1,
+      "rot": -15.8
     },
     {
       "name": "hand-target-far",
       "parent": "bars",
-      "x": 0,
-      "y": -33.5
+      "x": 1,
+      "y": -34.5
     },
     {
       "name": "hand-target-near",
       "parent": "bars",
-      "x": 0,
-      "y": -33.5
+      "x": 1,
+      "y": -34.5
     },
     {
       "name": "wheel-front",
@@ -70,7 +70,7 @@
       "name": "hips",
       "parent": "root",
       "x": -14,
-      "y": -122
+      "y": -118
     },
     {
       "name": "torso",
@@ -240,8 +240,8 @@
     },
     {
       "name": "bars",
-      "box": [9, 74],
-      "anchor": [0.5, 0.42]
+      "box": [12.3, 77.2],
+      "anchor": [0.331, 0.47]
     },
     {
       "name": "wheel-front",

@@ -168,6 +168,7 @@
       "family": "rider-atlas",
       "date": "2026-12-06",
       "prompt": [
+        "docs/art/prompts/rider-gramps-parts-bars.md",
         "docs/art/prompts/rider-gramps-parts-body-far.md",
         "docs/art/prompts/rider-gramps-parts-body-near.md",
         "docs/art/prompts/rider-gramps-parts-heads.md",
@@ -194,7 +195,7 @@
         {"name": "arm-upper-raised", "original": "art-source/riders/gramps/parts-heads-v1.png", "crop": {"x": 127, "y": 1003, "w": 265, "h": 502}, "isolate": true, "pivot": [0.5, 0.941], "scale": 0.1224},
         {"name": "arm-fore-raised", "original": "art-source/riders/gramps/parts-heads-v1.png", "crop": {"x": 632, "y": 979, "w": 222, "h": 526}, "isolate": true, "pivot": [0.5, 0.961], "scale": 0.1167},
         {"name": "frame", "original": "art-source/riders/gramps/parts-vehicle-v1.png", "crop": {"x": 57, "y": 113, "w": 624, "h": 440}, "isolate": true, "pivot": [0.036, 0.871], "scale": 0.2293},
-        {"name": "bars", "original": "art-source/riders/gramps/parts-vehicle-v1.png", "crop": {"x": 749, "y": 43, "w": 394, "h": 547}, "isolate": true, "pivot": [0.497, 0.441], "scale": 0.2393},
+        {"name": "bars", "original": "art-source/riders/gramps/parts-bars-v1.png", "crop": {"x": 416, "y": 84, "w": 228, "h": 1370}, "isolate": true, "pivot": [0.331, 0.47], "scale": 0.0853},
         {"name": "wheel-front", "original": "art-source/riders/gramps/parts-vehicle-v1.png", "crop": {"x": 65, "y": 697, "w": 495, "h": 506}, "isolate": true, "pivot": [0.5, 0.5], "scale": 0.1801},
         {"name": "wheel-rear", "original": "art-source/riders/gramps/parts-vehicle-v1.png", "crop": {"x": 693, "y": 697, "w": 494, "h": 506}, "isolate": true, "pivot": [0.5, 0.5], "scale": 0.1805},
         {"name": "standee", "original": "art-source/riders/gramps/parts-standee-v1.png", "pivot": [0.5, 1], "scale": 0.3273}
@@ -205,6 +206,7 @@
       "family": "rider-atlas",
       "date": "2026-12-06",
       "prompt": [
+        "docs/art/prompts/rider-zip-parts-bars.md",
         "docs/art/prompts/rider-zip-parts-body-far.md",
         "docs/art/prompts/rider-zip-parts-body-near.md",
         "docs/art/prompts/rider-zip-parts-heads.md",
@@ -231,7 +233,7 @@
         {"name": "arm-upper-raised", "original": "art-source/riders/zip/parts-heads-v1.png", "crop": {"x": 202, "y": 714, "w": 212, "h": 523}, "isolate": true, "pivot": [0.5, 0.94], "scale": 0.1174},
         {"name": "arm-fore-raised", "original": "art-source/riders/zip/parts-heads-v1.png", "crop": {"x": 826, "y": 705, "w": 167, "h": 534}, "isolate": true, "pivot": [0.5, 0.96], "scale": 0.1149},
         {"name": "deck-side", "original": "art-source/riders/zip/parts-vehicle-v1.png", "crop": {"x": 51, "y": 314, "w": 519, "h": 164}, "isolate": true, "pivot": [0.065, 0.901], "scale": 0.2157},
-        {"name": "bars", "original": "art-source/riders/zip/parts-vehicle-v1.png", "crop": {"x": 794, "y": 66, "w": 330, "h": 562}, "isolate": true, "pivot": [0.497, 0.869], "scale": 0.2717},
+        {"name": "bars", "original": "art-source/riders/zip/parts-bars-v1.png", "crop": {"x": 452, "y": 62, "w": 126, "h": 1364}, "isolate": true, "pivot": [0.456, 0.803], "scale": 0.0886},
         {"name": "wheel", "original": "art-source/riders/zip/parts-vehicle-v1.png", "crop": {"x": 192, "y": 837, "w": 244, "h": 254}, "isolate": true, "pivot": [0.5, 0.5], "scale": 0.0776},
         {"name": "deck-top", "original": "art-source/riders/zip/parts-vehicle-v1.png", "crop": {"x": 647, "y": 902, "w": 567, "h": 129}, "isolate": true, "pivot": [0.5, 0.5], "scale": 0.2162},
         {"name": "standee", "original": "art-source/riders/zip/parts-standee-v1.png", "pivot": [0.5, 1], "scale": 0.3253}
@@ -242,6 +244,7 @@
       "family": "rider-atlas",
       "date": "2026-12-06",
       "prompt": [
+        "docs/art/prompts/rider-dot-parts-bars.md",
         "docs/art/prompts/rider-dot-parts-body-far.md",
         "docs/art/prompts/rider-dot-parts-body-near.md",
         "docs/art/prompts/rider-dot-parts-heads.md",
@@ -268,7 +271,7 @@
         {"name": "arm-upper-raised", "original": "art-source/riders/dot/parts-heads-v1.png", "crop": {"x": 243, "y": 750, "w": 173, "h": 460}, "isolate": true, "pivot": [0.5, 0.942], "scale": 0.1339},
         {"name": "arm-fore-raised", "original": "art-source/riders/dot/parts-heads-v1.png", "crop": {"x": 836, "y": 709, "w": 147, "h": 510}, "isolate": true, "pivot": [0.5, 0.961], "scale": 0.1205},
         {"name": "frame", "original": "art-source/riders/dot/parts-vehicle-v1.png", "crop": {"x": 63, "y": 119, "w": 527, "h": 353}, "isolate": true, "pivot": [0.031, 0.762], "scale": 0.2463},
-        {"name": "bars", "original": "art-source/riders/dot/parts-vehicle-v1.png", "crop": {"x": 754, "y": 17, "w": 386, "h": 463}, "isolate": true, "pivot": [0.495, 0.359], "scale": 0.244},
+        {"name": "bars", "original": "art-source/riders/dot/parts-bars-v1.png", "crop": {"x": 409, "y": 75, "w": 220, "h": 1377}, "isolate": true, "pivot": [0.384, 0.465], "scale": 0.0754},
         {"name": "wheel-front", "original": "art-source/riders/dot/parts-vehicle-v1.png", "crop": {"x": 116, "y": 518, "w": 396, "h": 410}, "isolate": true, "pivot": [0.5, 0.5], "scale": 0.2266},
         {"name": "wheel-rear", "original": "art-source/riders/dot/parts-vehicle-v1.png", "crop": {"x": 743, "y": 518, "w": 395, "h": 410}, "isolate": true, "pivot": [0.5, 0.5], "scale": 0.2272},
         {"name": "peg", "original": "art-source/riders/dot/parts-vehicle-v1.png", "crop": {"x": 217, "y": 1057, "w": 196, "h": 80}, "isolate": true, "pivot": [0.5, 0.5], "scale": 0.0652},

@@ -47,6 +47,9 @@ See [`PLAN.md`](PLAN.md) for what each milestone means.
   `art-source/` and writes their provenance, and the scene draws each file as soon as it
   ships, with the placeholders standing in for what has not ([`art/README.md`](art/README.md)).
   No art has shipped yet. The riders' master sheets, symbols, part sheets, held frames, the
-  rig runtime and its clips, and audio are next.
+  rig runtime and its clips, and audio are next. Audio is researched in
+  [`research/audio.md`](research/audio.md), with a proposed decision record awaiting the
+  owner's listening and taste calls (generated foley from Stable Audio 3, synthesized cues,
+  music from ACE-Step 1.5, one AAC file per sound, played from the timeline).
 
 ## Groundwork beside the milestones

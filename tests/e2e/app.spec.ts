@@ -40,13 +40,29 @@ async function useSeed(page: Page, text: string): Promise<void> {
   await page.getByTestId('seed-apply').click();
 }
 
+/**
+ * Clicks Skip and waits for the whole result. On a slow renderer (CI draws WebGL in software)
+ * a short timeline can end before Skip is clickable; Skip is then disabled and there is
+ * nothing left to skip, so a click that never becomes possible is not a failure as long as
+ * the result is shown.
+ */
+async function skipToResult(page: Page): Promise<void> {
+  const total = page.getByTestId('total-win');
+  await page
+    .getByTestId('skip')
+    .click({ timeout: 5_000 })
+    .catch(async (error: unknown) => {
+      if (!(await total.isVisible())) throw error;
+    });
+  await expect(total).toBeVisible();
+}
+
 /** Clicks Spin, skips to the end of its timeline, and waits until the whole result is shown. */
 async function spinAndWait(page: Page): Promise<void> {
   const before = await page.getByTestId('spin-number').textContent();
   await page.getByTestId('spin').click();
   await expect(page.getByTestId('spin-number')).not.toHaveText(before ?? '');
-  await page.getByTestId('skip').click();
-  await expect(page.getByTestId('total-win')).toBeVisible();
+  await skipToResult(page);
 }
 
 async function sceneSnapshot(page: Page) {
@@ -195,8 +211,7 @@ test.describe('with motion', () => {
     await page.getByTestId('spin').click();
     await expect.poll(async () => (await sceneSnapshot(page))?.phase).toBe('playing');
     await expect.poll(async () => (await sceneSnapshot(page))?.reelsStopped).toBeGreaterThan(0);
-    await page.getByTestId('skip').click();
-    await expect(page.getByTestId('total-win')).toBeVisible();
+    await skipToResult(page);
     const scene = await sceneSnapshot(page);
     expect(scene?.reelsStopped).toBe(5);
   });

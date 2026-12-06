@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "assets": {
+    "scene-valley-base": {
+      "inputs": "edf6d7bca922beea64b7fe07425a80e7e1a2b45ce8c1a103dd3141feac238df4",
+      "outputs": {
+        "scenes/scene-valley-base-1280.webp": "299f6ea42a9824d95de9bcae777eb068a083151d6eef585506dcae7a117abcd6",
+        "scenes/scene-valley-base-1920.webp": "2670e6b777cebeee7b482fe97743c358404e178d465d4b76bc61c8c40f7528c1"
+      }
+    },
+    "scene-valley-base-portrait": {
+      "inputs": "79a7dc92dbb95f2d3c3f3d72838daf097cee8a7791648949ed6a6b997ea0910f",
+      "outputs": {
+        "scenes/scene-valley-base-portrait-1024.webp": "25dc2820387d494e3cb7921c82831efaa5c8f8fe381803a1750ea47fb26f466d"
+      }
+    },
+    "scene-valley-session": {
+      "inputs": "763df7b4919f25e276b77f4c8b4a44e197c9ce61d731b59b9e8a3c2017088037",
+      "outputs": {
+        "scenes/scene-valley-session-1280.webp": "46a3a64a25b91ffea35bf1c9c8e1f7173de4a5d1b353debdebd564a98bb1ffdd",
+        "scenes/scene-valley-session-1920.webp": "dad34dae1d9ffad6688945dac635250978fd7b0ed49b7493881ef419c233e8e0"
+      }
+    },
+    "scene-valley-session-portrait": {
+      "inputs": "3b5dd06412658425268354ab146de4f9cb0ca223bf821551718dcd2b49f5e2d7",
+      "outputs": {
+        "scenes/scene-valley-session-portrait-1024.webp": "0cefecb873fb4eb881a7736cb470157250e53a52b8897b72bfe68a73938bb6f2"
+      }
+    },
+    "symbol-bars": {
+      "inputs": "3de718c2245964e366e37317f3b2275364c02fbacdfb683e34ab4d0ea1683077",
+      "outputs": {
+        "symbols/symbol-bars-256.webp": "d8e46744d44c0cdc2aec757520e4a801499517f1f54722b051afd88644653b7f",
+        "symbols/symbol-bars-512.webp": "ae43ac2235b0fa7f40412b49a68279c6cecc949f0d3cd435ee69da763c0f46c3"
+      }
+    },
+    "symbol-bolt": {
+      "inputs": "b21f0974a4daf3d6c934653c5b2761704da1c915cc81397f83a966e06e2ae1a6",
+      "outputs": {
+        "symbols/symbol-bolt-256.webp": "fefb8821dba70893992e9bf99674a93abed5a846451aa5b290390386e94dbb39",
+        "symbols/symbol-bolt-512.webp": "df45532eb92f2461b6c4b4dbae9593c98c54b2e44d45e9f1f7602beae03c3b1e"
+      }
+    },
+    "symbol-cone": {
+      "inputs": "60b495777e302113c643472a9c5a7d896c5c3fc35a005026e4dfa5041c9ee3d0",
+      "outputs": {
+        "symbols/symbol-cone-256.webp": "ea47f40df1973c5a6a74b60625d6494146fab3b2e7bbd03b59c52c6a0a7bb6e6",
+        "symbols/symbol-cone-512.webp": "774b0b8e1a5e81eeaa227020a6ea0cfc212acb6aba81b5eaa9ed1de8f9fdc49f"
+      }
+    },
+    "symbol-deck": {
+      "inputs": "0a49215f8f781109a2849b4f0c3573f2af63d262f5f645dc1cde5eecbece6f1b",
+      "outputs": {
+        "symbols/symbol-deck-256.webp": "fce7aaa195f4421183ca7cd058e857c5487bc2a251daf3d60f0b23c21a44d374",
+        "symbols/symbol-deck-512.webp": "2a301fb884ae992ec7da1ea2f2e57b63bb05b3a0f7e940abeaa7b85a7ad0226c"
+      }
+    },
+    "symbol-flyer": {
+      "inputs": "b6eca95d89942868227100d6071c4a43709f1245c9d1a60149f940359eb8e321",
+      "outputs": {
+        "symbols/symbol-flyer-256.webp": "7bbdb8e2143debf9af8f9e21c5aa56b17313ef1ec465c9c8bcc2908c35367172",
+        "symbols/symbol-flyer-512.webp": "e0c5567f840ad25c2a5b221f12ab1ca7c2932ec68e051feab2f289e51824cb6a"
+      }
+    },
+    "symbol-grip-tape": {
+      "inputs": "616758bfb3fee56f2b9d8e1a00f3e56dbc895f08efbc708de44b6f599a1ada0f",
+      "outputs": {
+        "symbols/symbol-grip-tape-256.webp": "57f6c304553aa54658299a6f0285a0364537d8de03e71b3f033669417e23ec6c",
+        "symbols/symbol-grip-tape-512.webp": "cd6ae63186b7b880d501a5ca9b26886ac314136c51ff2dbb793ce06c65211dbc"
+      }
+    },
+    "symbol-helmet": {
+      "inputs": "525d7064d51673bc195dcbe8b67bdc5884545ac66870a473831a5a20cdf088a2",
+      "outputs": {
+        "symbols/symbol-helmet-256.webp": "8c703e6badb95ee8667ff4262c2093bdb04c1934384e9ddf058e61f1ddbb9742",
+        "symbols/symbol-helmet-512.webp": "1ccfcb6abb9261f41d8490c7a1ce8c2eebe4344e82ee595a0271a3506151f983"
+      }
+    },
+    "symbol-kicker": {
+      "inputs": "d361fabf92df3fc8c87b37db318d306cb088f10ce768c882aeb48ecc3e51dd77",
+      "outputs": {
+        "symbols/symbol-kicker-256.webp": "7c0b13db870997dc8d238a8128e71a57af0051d0716539c66dc61a70b7130914",
+        "symbols/symbol-kicker-512.webp": "cf6c4ac741232dfb3b8600ac63446018297f88c182d7dd3fee203eaa75d93626"
+      }
+    },
+    "symbol-pegs": {
+      "inputs": "c02f1d06ece6ab921f27127182571acb40d2cf3e069cafe52025eedcf194a59b",
+      "outputs": {
+        "symbols/symbol-pegs-256.webp": "ed7e26ba1be5f4ca048cd24edd0923bcd5ed4a05afd7aced8783c7489a01c747",
+        "symbols/symbol-pegs-512.webp": "1932576b4b4444c53969f1578bdab2ec8ba0d00274de91db28f2a40bdcf8023a"
+      }
+    },
+    "symbol-sticker": {
+      "inputs": "76bc62c60ea0e495a32de5831bd04bee0272ca8001b1aaa2c23ed6188ef9bb4f",
+      "outputs": {
+        "symbols/symbol-sticker-256.webp": "f6b583276e014b2267ffcb54a90cf3d5cab9612aa8ddf1335500e954e4c41f9f",
+        "symbols/symbol-sticker-512.webp": "f80e530540e5739369eb9ae38ed37d3e9a3725e9bce9a4f15060bfe15a128ea0"
+      }
+    },
+    "symbol-wrench": {
+      "inputs": "dbe684828664c71e11752553890e0379d6947ba581273a3c668c2b310b3e9100",
+      "outputs": {
+        "symbols/symbol-wrench-256.webp": "763f9a8efa8fb491c95432716f2dd1a9ba0975385a570493c0c660abc70703ea",
+        "symbols/symbol-wrench-512.webp": "794b18740d3f76449a9ae6e6e35620513ae407f245c9902504459b5db85dbfff"
+      }
+    }
+  }
+}

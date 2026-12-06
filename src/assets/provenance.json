@@ -1,0 +1,256 @@
+{
+  "assets": {
+    "scenes/scene-valley-base-1280.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/scenes/scene-valley-base/scene-valley-base-v2.png",
+      "prompt": "docs/art/prompts/scene-valley-base.md",
+      "rule8": "none"
+    },
+    "scenes/scene-valley-base-1920.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/scenes/scene-valley-base/scene-valley-base-v2.png",
+      "prompt": "docs/art/prompts/scene-valley-base.md",
+      "rule8": "none"
+    },
+    "scenes/scene-valley-base-portrait-1024.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/scenes/scene-valley-base-portrait/scene-valley-base-portrait-v2.png",
+      "prompt": "docs/art/prompts/scene-valley-base-portrait.md",
+      "rule8": "none"
+    },
+    "scenes/scene-valley-session-1280.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/scenes/scene-valley-session/scene-valley-session-v2.png",
+      "prompt": "docs/art/prompts/scene-valley-session.md",
+      "rule8": "none"
+    },
+    "scenes/scene-valley-session-1920.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/scenes/scene-valley-session/scene-valley-session-v2.png",
+      "prompt": "docs/art/prompts/scene-valley-session.md",
+      "rule8": "none"
+    },
+    "scenes/scene-valley-session-portrait-1024.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/scenes/scene-valley-session-portrait/scene-valley-session-portrait-v2.png",
+      "prompt": "docs/art/prompts/scene-valley-session-portrait.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-bars-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-bars/symbol-bars-v6.png",
+      "prompt": "docs/art/prompts/symbol-bars.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-bars-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-bars/symbol-bars-v6.png",
+      "prompt": "docs/art/prompts/symbol-bars.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-bolt-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-bolt/symbol-bolt-v1.png",
+      "prompt": "docs/art/prompts/symbol-bolt.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-bolt-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-bolt/symbol-bolt-v1.png",
+      "prompt": "docs/art/prompts/symbol-bolt.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-cone-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-cone/symbol-cone-v4.png",
+      "prompt": "docs/art/prompts/symbol-cone.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-cone-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-cone/symbol-cone-v4.png",
+      "prompt": "docs/art/prompts/symbol-cone.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-deck-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-deck/symbol-deck-v5.png",
+      "prompt": "docs/art/prompts/symbol-deck.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-deck-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-deck/symbol-deck-v5.png",
+      "prompt": "docs/art/prompts/symbol-deck.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-flyer-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-flyer/symbol-flyer-v4.png",
+      "prompt": "docs/art/prompts/symbol-flyer.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-flyer-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-flyer/symbol-flyer-v4.png",
+      "prompt": "docs/art/prompts/symbol-flyer.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-grip-tape-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-grip-tape/symbol-grip-tape-v2.png",
+      "prompt": "docs/art/prompts/symbol-grip-tape.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-grip-tape-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-grip-tape/symbol-grip-tape-v2.png",
+      "prompt": "docs/art/prompts/symbol-grip-tape.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-helmet-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-helmet/symbol-helmet-v1.png",
+      "prompt": "docs/art/prompts/symbol-helmet.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-helmet-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-helmet/symbol-helmet-v1.png",
+      "prompt": "docs/art/prompts/symbol-helmet.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-kicker-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-kicker/symbol-kicker-v3.png",
+      "prompt": "docs/art/prompts/symbol-kicker.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-kicker-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-kicker/symbol-kicker-v3.png",
+      "prompt": "docs/art/prompts/symbol-kicker.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-pegs-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-pegs/symbol-pegs-v4.png",
+      "prompt": "docs/art/prompts/symbol-pegs.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-pegs-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-pegs/symbol-pegs-v4.png",
+      "prompt": "docs/art/prompts/symbol-pegs.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-sticker-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-sticker/symbol-sticker-v2.png",
+      "prompt": "docs/art/prompts/symbol-sticker.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-sticker-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-sticker/symbol-sticker-v2.png",
+      "prompt": "docs/art/prompts/symbol-sticker.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-wrench-256.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-wrench/symbol-wrench-v3.png",
+      "prompt": "docs/art/prompts/symbol-wrench.md",
+      "rule8": "none"
+    },
+    "symbols/symbol-wrench-512.webp": {
+      "source": "Generated for this repository with OpenAI image generation through the Codex CLI, alpha-cleaned, resized and compressed by the asset script (npm run assets)",
+      "license": "Original to this repository, MIT (DR-004)",
+      "generator": "Codex CLI image tool",
+      "date": "2026-12-05",
+      "original": "art-source/symbols/symbol-wrench/symbol-wrench-v3.png",
+      "prompt": "docs/art/prompts/symbol-wrench.md",
+      "rule8": "none"
+    }
+  }
+}

@@ -5,5 +5,126 @@
     "license": "Original to this repository, MIT (DR-004)",
     "generator": "Codex CLI image tool"
   },
-  "assets": []
+  "assets": [
+    {
+      "id": "symbol-helmet",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-helmet/symbol-helmet-v1.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-helmet.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-deck",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-deck/symbol-deck-v5.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-deck.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-pegs",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-pegs/symbol-pegs-v4.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-pegs.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-bars",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-bars/symbol-bars-v6.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-bars.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-bolt",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-bolt/symbol-bolt-v1.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-bolt.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-wrench",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-wrench/symbol-wrench-v3.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-wrench.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-grip-tape",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-grip-tape/symbol-grip-tape-v2.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-grip-tape.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-cone",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-cone/symbol-cone-v4.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-cone.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-sticker",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-sticker/symbol-sticker-v2.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-sticker.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-kicker",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-kicker/symbol-kicker-v3.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-kicker.md",
+      "rule8": "none"
+    },
+    {
+      "id": "symbol-flyer",
+      "family": "symbol",
+      "original": "art-source/symbols/symbol-flyer/symbol-flyer-v4.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/symbol-flyer.md",
+      "rule8": "none"
+    },
+    {
+      "id": "scene-valley-base",
+      "family": "scene",
+      "original": "art-source/scenes/scene-valley-base/scene-valley-base-v2.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/scene-valley-base.md",
+      "rule8": "none"
+    },
+    {
+      "id": "scene-valley-session",
+      "family": "scene",
+      "original": "art-source/scenes/scene-valley-session/scene-valley-session-v2.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/scene-valley-session.md",
+      "rule8": "none"
+    },
+    {
+      "id": "scene-valley-base-portrait",
+      "family": "scene-portrait",
+      "original": "art-source/scenes/scene-valley-base-portrait/scene-valley-base-portrait-v2.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/scene-valley-base-portrait.md",
+      "rule8": "none"
+    },
+    {
+      "id": "scene-valley-session-portrait",
+      "family": "scene-portrait",
+      "original": "art-source/scenes/scene-valley-session-portrait/scene-valley-session-portrait-v2.png",
+      "date": "2026-12-05",
+      "prompt": "docs/art/prompts/scene-valley-session-portrait.md",
+      "rule8": "none"
+    }
+  ]
 }

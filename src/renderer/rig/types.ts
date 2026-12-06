@@ -31,6 +31,11 @@ export interface FrameDef {
   /** The point of the box on the bone, as fractions of the box (the atlas frame's pivot). */
   readonly anchor: readonly [number, number];
   readonly shape?: 'box' | 'circle';
+  /**
+   * Degrees the art is turned on its bone. 0 for parts painted hanging down the bone's +y;
+   * 180 for a part painted pointing up, such as the raised-arm sleeve swap.
+   */
+  readonly rot?: number;
 }
 
 /** Something drawn: an atlas frame on a bone. Slots are drawn in the skeleton's `order`. */

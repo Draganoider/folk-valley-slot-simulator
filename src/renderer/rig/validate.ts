@@ -83,6 +83,7 @@ export function validateSkeleton(input: unknown): Checked<Skeleton> {
     const anchor = f.anchor;
     if (!Array.isArray(anchor) || anchor.length !== 2 || !anchor.every(isNumber)) say(`${where}: "anchor" must be [x, y]`);
     if (f.shape !== undefined && f.shape !== 'box' && f.shape !== 'circle') say(`${where}: "shape" must be "box" or "circle"`);
+    optionalNumbers(where, f, ['rot'], say);
   });
 
   const slots = (s.slots as unknown[]).filter(isObject);

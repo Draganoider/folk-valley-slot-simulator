@@ -187,13 +187,15 @@ export function samplePose(skeleton: Skeleton, clip: Clip | null, progress: numb
   const p = clampProgress(progress);
   const bones = solveBones(skeleton, clip, p);
   const slots = new Map(skeleton.slots.map((s) => [s.name, s]));
+  const frameRot = new Map(skeleton.frames.map((f) => [f.name, (f.rot ?? 0) * DEG]));
   const order = sampleOrder(clip?.order, p, skeleton.order);
   const draws: DrawItem[] = [];
   for (const name of order) {
     const slot = slots.get(name);
     if (slot === undefined) continue;
     const frame = sampleSwap(clip?.slots?.[name], p, slot.frame);
-    const offset = compose(slot.x ?? 0, slot.y ?? 0, (slot.rot ?? 0) * DEG, slot.sx ?? 1, slot.sy ?? 1);
+    const turn = frame === null ? 0 : (frameRot.get(frame) ?? 0);
+    const offset = compose(slot.x ?? 0, slot.y ?? 0, (slot.rot ?? 0) * DEG + turn, slot.sx ?? 1, slot.sy ?? 1);
     draws.push({
       slot: name,
       frame,

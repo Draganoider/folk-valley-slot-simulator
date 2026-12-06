@@ -1,7 +1,9 @@
 import { Application, Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
+import type { RiderId } from '../engine';
 import { PlaceholderCard, type CardLayer } from './placeholder-card';
-import { PlaceholderRider, type RiderLayer } from './placeholder-rider';
 import { placeholderFor, SPIN_CYCLE, WILD_REEL } from './placeholder-symbols';
+import { RigRider } from './rig/rig-rider';
+import { shippedRigs } from './rig/rig-data';
 import { SceneRecorder, type Scene, type SceneSnapshot } from './scene';
 import { shippedCatalogue, TextureStore } from './textures';
 import { SPIN_PERIOD, type SceneView } from './view';
@@ -12,13 +14,13 @@ import { SPIN_PERIOD, type SceneView } from './view';
  * which is a pure function of the timeline and the time. So the presentation player owns
  * time, and turbo, skip and seek are exact.
  *
- * Layers, back to front: the 5×3 grid, the rider lane (`RiderLayer`), the cut-away flash,
+ * Layers, back to front: the 5×3 grid, the rider lane (`RigRider`, the cut-out rig), the cut-away flash,
  * the information card (`CardLayer`), then the caption, Session bar, win line and meters.
  * The rider and the card are the milestone 4 seams (DR-015): rig clips and painted held
  * frames replace the placeholder layers without touching the rest.
  *
  * Art (`textures.ts`): the scene plate behind everything, the symbol pictures, the riders'
- * standees and the held frames are used wherever the file has shipped and loaded; anything
+ * atlases (rig parts and standees) and the held frames are used wherever the file has shipped and loaded; anything
  * missing is drawn as its placeholder, so the game works with no art, some, or all of it.
  * A texture that finishes loading redraws the last view, so art appears without a new spin.
  */
@@ -65,7 +67,7 @@ export class PixiScene implements Scene {
   private readonly resolution: number;
   private lastView: SceneView | null = null;
   private redrawQueued = false;
-  private readonly rider: RiderLayer;
+  private readonly rider: RigRider;
   private readonly flash = new Graphics();
   private readonly card: CardLayer;
   private readonly caption: Text;
@@ -109,9 +111,19 @@ export class PixiScene implements Scene {
       this.cells.push(cells);
     }
 
-    this.rider = new PlaceholderRider({ left: GRID_X, right: GRID_X + GRID_W, ground: GRID_BOTTOM - 14, jump: 240 }, (rider) =>
-      this.textures.frame(rider, 'standee'),
+    const rigs = shippedRigs();
+    const textures = this.textures;
+    this.rider = new RigRider(
+      { left: GRID_X, right: GRID_X + GRID_W, ground: GRID_BOTTOM - 14, jump: 240 },
+      {
+        rig: (rider) => rigs.rig(rider),
+        atlas: (rider) => textures.atlasState(rider),
+        frameNames: (rider) => textures.frameNames(rider),
+        frame: (rider, name) => textures.frame(rider, name),
+      },
     );
+    // Start loading the riders' atlases now, so the first rider beat has its art.
+    for (const rider of rigs.riders) textures.atlasState(rider as RiderId);
     this.card = new PlaceholderCard(WIDTH, HEIGHT, (key) => this.textures.texture(this.textures.catalogue.card(key)));
     stage.addChild(this.rider.container, this.flash, this.card.container);
 
@@ -199,7 +211,7 @@ export class PixiScene implements Scene {
   }
 
   snapshot(): SceneSnapshot {
-    return this.recorder.snapshot('pixi');
+    return this.recorder.snapshot('pixi', this.rider.drawn);
   }
 
   destroy(): void {

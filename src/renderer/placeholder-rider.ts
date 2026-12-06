@@ -4,10 +4,10 @@ import type { RiderView } from './view';
 
 /**
  * Draws the rider for one moment. The placeholder below is a box-and-circle figure on a
- * line; DR-015's cut-out rig replaces it in milestone 4 by implementing the same interface
- * and playing `view.clip` (the clip id and its progress) instead of moving shapes. Until the
- * rig runtime exists, a rider whose atlas has a `standee` frame (a whole neutral figure) is
- * drawn as that picture, moved like the placeholder; a rider without one keeps the shapes.
+ * line, or, for a rider whose atlas has a `standee` frame (a whole neutral figure), that
+ * picture moved like the figure. DR-015's cut-out rig (`rig/rig-rider.ts`) implements the
+ * same interface by playing `view.clip`, and uses this layer for the track and the label,
+ * and for any rider it cannot rig.
  */
 export interface RiderLayer {
   readonly container: Container;
@@ -56,7 +56,11 @@ export class PlaceholderRider implements RiderLayer {
     this.container.addChild(this.track, this.figure, this.label);
   }
 
-  draw(view: RiderView | null): void {
+  /**
+   * @param options.figure false draws only the track, the ramp and the label, for a layer that
+   *   draws its own figure (the rig) `options.height` stage pixels tall
+   */
+  draw(view: RiderView | null, options: { readonly figure: boolean; readonly height: number } = { figure: true, height: 0 }): void {
     this.container.visible = view !== null;
     if (view === null) return;
     const { left, right, ground, jump } = this.lane;
@@ -69,6 +73,13 @@ export class PlaceholderRider implements RiderLayer {
 
     const x = left + view.x * span;
     const y = ground - view.lift * jump;
+    this.figure.visible = options.figure;
+    if (!options.figure) {
+      this.label.text = view.label;
+      this.label.position.set(Math.min(right, Math.max(left, x)), y - options.height - 16);
+      this.label.alpha = view.alpha;
+      return;
+    }
     this.figure.position.set(x, y);
     this.figure.rotation = view.rotation;
     this.figure.alpha = view.alpha;

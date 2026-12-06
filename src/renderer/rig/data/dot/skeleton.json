@@ -1,8 +1,8 @@
 {
   "version": 1,
   "rider": "dot",
-  "height": 188,
-  "artScale": 1,
+  "height": 190,
+  "artScale": 0.6666666666666666,
   "bones": [
     {
       "name": "root",
@@ -11,20 +11,20 @@
     {
       "name": "bike",
       "parent": "root",
-      "x": -46,
-      "y": -28
+      "x": -51,
+      "y": -29
     },
     {
       "name": "frame-whip",
       "parent": "bike",
-      "x": 80,
-      "y": -40
+      "x": 78,
+      "y": -38
     },
     {
       "name": "frame",
       "parent": "frame-whip",
-      "x": -80,
-      "y": 40
+      "x": -78,
+      "y": 38
     },
     {
       "name": "wheel-rear",
@@ -33,62 +33,62 @@
     {
       "name": "foot-target-far",
       "parent": "frame",
-      "x": 21,
-      "y": -8
+      "x": 12,
+      "y": -29
     },
     {
       "name": "foot-target-near",
       "parent": "frame",
-      "x": 55,
-      "y": -8
+      "x": 41,
+      "y": -15
     },
     {
       "name": "bars",
       "parent": "bike",
-      "x": 80,
-      "y": -40,
-      "rot": -17
+      "x": 78,
+      "y": -38,
+      "rot": -20
     },
     {
       "name": "hand-target-far",
       "parent": "bars",
-      "x": -10,
-      "y": -34
+      "x": 0,
+      "y": -23
     },
     {
       "name": "hand-target-near",
       "parent": "bars",
-      "x": -10,
-      "y": -34
+      "x": 0,
+      "y": -23
     },
     {
       "name": "wheel-front",
       "parent": "bike",
-      "x": 92
+      "x": 102
     },
     {
       "name": "hips",
       "parent": "root",
-      "x": -14,
-      "y": -116
+      "x": -16,
+      "y": -112
     },
     {
       "name": "torso",
       "parent": "hips",
-      "rot": 35
+      "rot": 55
     },
     {
       "name": "head",
       "parent": "torso",
       "x": 3,
-      "y": -56,
-      "rot": -28
+      "y": -57,
+      "rot": -45
     },
     {
       "name": "arm-upper-far",
       "parent": "torso",
       "x": -1,
-      "y": -48,
+      "y": -50,
       "rot": -40
     },
     {
@@ -102,7 +102,7 @@
       "name": "arm-upper-near",
       "parent": "torso",
       "x": 2,
-      "y": -48,
+      "y": -50,
       "rot": -40
     },
     {
@@ -235,8 +235,8 @@
     },
     {
       "name": "frame",
-      "box": [84.64, 12],
-      "anchor": [0.04, 3.2]
+      "box": [80, 12],
+      "anchor": [0.04, 3]
     },
     {
       "name": "bars",

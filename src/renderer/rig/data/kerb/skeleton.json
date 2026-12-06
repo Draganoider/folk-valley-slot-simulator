@@ -1,8 +1,8 @@
 {
   "version": 1,
   "rider": "kerb",
-  "height": 196,
-  "artScale": 1,
+  "height": 206,
+  "artScale": 0.6666666666666666,
   "bones": [
     {
       "name": "root",
@@ -11,37 +11,37 @@
     {
       "name": "board",
       "parent": "root",
-      "y": -16
+      "y": -13
     },
     {
       "name": "wheel-back",
       "parent": "board",
-      "x": -30,
-      "y": 12
+      "x": -26,
+      "y": 8
     },
     {
       "name": "wheel-front",
       "parent": "board",
-      "x": 30,
-      "y": 12
+      "x": 24,
+      "y": 8
     },
     {
       "name": "foot-target-far",
       "parent": "board",
-      "x": -26,
-      "y": -7
+      "x": -24,
+      "y": -20
     },
     {
       "name": "foot-target-near",
       "parent": "board",
-      "x": 14,
-      "y": -7
+      "x": 10,
+      "y": -19
     },
     {
       "name": "hips",
       "parent": "root",
       "x": -6,
-      "y": -102
+      "y": -114
     },
     {
       "name": "torso",
@@ -52,14 +52,14 @@
       "name": "head",
       "parent": "torso",
       "x": 3,
-      "y": -56,
+      "y": -57,
       "rot": -6
     },
     {
       "name": "arm-upper-far",
       "parent": "torso",
       "x": -1,
-      "y": -48,
+      "y": -50,
       "rot": -12
     },
     {
@@ -73,7 +73,7 @@
       "name": "arm-upper-near",
       "parent": "torso",
       "x": 2,
-      "y": -48,
+      "y": -50,
       "rot": 12
     },
     {
@@ -206,8 +206,8 @@
     },
     {
       "name": "board-side",
-      "box": [96, 18],
-      "anchor": [0.5, 0.3]
+      "box": [96, 17],
+      "anchor": [0.5, 0.43]
     },
     {
       "name": "board-top",
@@ -216,12 +216,12 @@
     },
     {
       "name": "board-bottom",
-      "box": [96, 26],
+      "box": [96, 28],
       "anchor": [0.5, 0.5]
     },
     {
       "name": "wheel",
-      "box": [11, 11],
+      "box": [10, 10],
       "anchor": [0.5, 0.5],
       "shape": "circle"
     }

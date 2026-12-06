@@ -1,8 +1,8 @@
 {
   "version": 1,
   "rider": "zip",
-  "height": 192,
-  "artScale": 1,
+  "height": 200,
+  "artScale": 0.6666666666666666,
   "bones": [
     {
       "name": "root",
@@ -11,86 +11,81 @@
     {
       "name": "scooter",
       "parent": "root",
-      "y": -10
+      "x": -32,
+      "y": -6
     },
     {
       "name": "deck-whip",
       "parent": "scooter",
-      "x": 32,
-      "y": -6
+      "x": 64,
+      "y": -10
     },
     {
       "name": "deck",
       "parent": "deck-whip",
-      "x": -32,
-      "y": 6
+      "x": -64,
+      "y": 10
     },
     {
       "name": "wheel-rear",
-      "parent": "deck",
-      "x": -32,
-      "y": 4
+      "parent": "deck"
     },
     {
       "name": "foot-target-far",
       "parent": "deck",
-      "x": -18,
-      "y": -8
+      "x": 14,
+      "y": -20
     },
     {
       "name": "foot-target-near",
       "parent": "deck",
-      "x": 8,
-      "y": -8
+      "x": 40,
+      "y": -20
     },
     {
       "name": "bars",
       "parent": "scooter",
-      "x": 32,
-      "y": -6,
-      "rot": -8
+      "x": 64,
+      "y": -10
     },
     {
       "name": "hand-target-far",
       "parent": "bars",
-      "x": -4,
-      "y": -86
+      "y": -85
     },
     {
       "name": "hand-target-near",
       "parent": "bars",
-      "x": -4,
-      "y": -86
+      "y": -85
     },
     {
       "name": "wheel-front",
       "parent": "scooter",
-      "x": 34,
-      "y": 4
+      "x": 64
     },
     {
       "name": "hips",
       "parent": "root",
       "x": -6,
-      "y": -98
+      "y": -108
     },
     {
       "name": "torso",
       "parent": "hips",
-      "rot": 12
+      "rot": 20
     },
     {
       "name": "head",
       "parent": "torso",
       "x": 3,
-      "y": -56,
-      "rot": -8
+      "y": -57,
+      "rot": -14
     },
     {
       "name": "arm-upper-far",
       "parent": "torso",
       "x": -1,
-      "y": -48,
+      "y": -50,
       "rot": -30
     },
     {
@@ -104,7 +99,7 @@
       "name": "arm-upper-near",
       "parent": "torso",
       "x": 2,
-      "y": -48,
+      "y": -50,
       "rot": -30
     },
     {
@@ -237,22 +232,22 @@
     },
     {
       "name": "deck-side",
-      "box": [80, 16],
-      "anchor": [0.5, 0.4]
+      "box": [73, 8],
+      "anchor": [0.07, 0.2]
     },
     {
       "name": "deck-top",
-      "box": [80, 24],
+      "box": [80, 17],
       "anchor": [0.5, 0.5]
     },
     {
       "name": "bars",
-      "box": [8, 104],
-      "anchor": [0.5, 0.88]
+      "box": [8, 100],
+      "anchor": [0.5, 0.87]
     },
     {
       "name": "wheel",
-      "box": [13, 13],
+      "box": [12, 12],
       "anchor": [0.5, 0.5],
       "shape": "circle"
     }

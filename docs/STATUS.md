@@ -47,9 +47,14 @@ See [`PLAN.md`](PLAN.md) for what each milestone means.
   `art-source/` and writes their provenance, and the scene draws each file as soon as it
   ships, with the placeholders standing in for what has not ([`art/README.md`](art/README.md)).
   Shipped: the 11 non-rider symbols and the base and Session scene plates (landscape and
-  portrait). The owner chose the riders' master sheets (Gramps v4, Kerb v3, Zip v2, Dot v4);
-  the rider symbols, part sheets, held frames, the rig runtime and its clips, the UI tiles'
-  use in the frame, and audio are next. Audio is researched in
+  portrait). The owner chose the riders' master sheets (Gramps v4, Kerb v3, Zip v2, Dot v4).
+  The cut-out rig runtime is built (`src/renderer/rig/`): a skeleton and eleven clips per
+  rider (ride-in, idle, landing, the six tricks of the rider's discipline and both bails up
+  to the cut-away), played at each rider beat's progress, with a pose editor at
+  `/rig-editor.html` under `npm run dev`. The riders' atlas entries are in the manifest, but
+  the atlases are not committed until the part sheets are final, so the rig draws a box per
+  part meanwhile. The rider symbols, held frames, the UI tiles' use in the frame, and audio
+  are next. Audio is researched in
   [`research/audio.md`](research/audio.md), with a proposed decision record awaiting the
   owner's listening and taste calls (generated foley from Stable Audio 3, synthesized cues,
   music from ACE-Step 1.5, one AAC file per sound, played from the timeline).

@@ -468,7 +468,7 @@ replaced it.
   `broken` prompts but drew no bent limb or bone, so the `broken` held frames are made by
   inpainting Codex's image through ComfyUI on degenerator (DR-009's fallback), under the
   owner's own gate client. Revisit with Spine-style mesh deformation (DR-007's upgrade path)
-  if playtests say the rig reads as paper.
+  if playtests say the rig reads as paper. The rig's format and runtime are DR-017.
 
 ### DR-016 — Open fractures are edited on degenerator: Qwen-Image-Edit adds the wound, FLUX.2 klein the detail
 
@@ -503,3 +503,51 @@ replaced it.
   Each `broken` image needs degenerator, about 2 minutes of card time, and a person picking
   among seeds, so they are made deliberately, not in bulk. Revisit if Codex starts drawing
   deformities, or if a better open model appears.
+
+### DR-017 — The rig format: clips keyed by progress, IK targets as bones, bail clips end at the cut
+
+- **Status:** accepted, 2026-12-06; the format DR-015 asked for
+- **Context:** DR-015 put every moving beat on a cut-out rig with JSON clips. Milestone 4
+  needed the format and its runtime for four riders, three kinds of vehicle and 44 clips. The
+  format had to follow the presentation timeline (DR-014) exactly through turbo, skip and seeks,
+  and keep AGENTS.md rule 8 at the cut-away. It also had to play before the rider art is final.
+- **Decision:**
+  - **Clips are keyed by progress, 0 to 1 of the beat, not by seconds.** The timeline owns
+    time, and the rig samples a pure function of progress. So turbo, skip and any seek draw the
+    pose that playing there would, and a beat's length can change without touching a clip.
+    Bones key `x`, `y` and `rot` (added to the rest pose) and `sx`, `sy` (multiplied), each key
+    with its own ease. Slot swaps and draw-order changes take effect at their key. Each clip
+    has a `still` progress, the one pose shown under reduced motion.
+  - **IK targets are ordinary bones.** A two-bone chain puts a foot or hand on a target bone
+    parented to the board, the pedals, the deck or the bars, so the feet ride the vehicle with
+    no extra keys. A clip moves a target like any other bone, and fades a chain off with an `ik`
+    mix track (feet off in a flip, hands off in a barspin). A foot can take its target's
+    rotation, so it lies flat on what it stands on.
+  - **A bail clip ends at the cut.** A bail's progress runs from the slip to `BAIL_CUT_AT`, the
+    moment before contact. The clip never shows the contact, and the painted held frame
+    (DR-015) takes over. A unit test keeps every bail clip's head, torso and hips off the
+    ground through the whole clip.
+  - **The fallback chain.** A valid rig with an atlas that holds all its frames draws as art.
+    Without an atlas, or while it loads, the same rig draws a box per part, so clips play and
+    are tested before the art is final. An atlas missing some of the rig's frames falls back
+    to its standee. A rider with no valid rig gets the standee, or the box-and-circle
+    placeholder. A skeleton or clip that fails validation is left out with the reason logged.
+  - **The pose editor is the source of truth after the drafts.** The first skeletons and
+    clips were drafted by a script and fitted to the part sheets by a scale pass. From now on
+    the committed JSON is the source, tuned in the development pose editor
+    (`/rig-editor.html`), and no generator is rerun over it.
+  - How high a trick leaves the ground is presentation data per discipline, with per-trick
+    overrides (`src/renderer/trick-lift.ts`), so flatland tricks stay on the ground.
+- **Alternatives:** Clips in seconds, scaled to the beat, rejected because a seek would have to
+  know each beat's original length. Hand-keyed feet with no IK, rejected because the spike's
+  feet slid off the deck. A bail clip running through the impact with the scene hiding it,
+  rejected because one timing slip would show the contact. The placeholder figure until the
+  atlases ship, rejected because the clips would go untested by CI until then. Spine or
+  DragonBones, rejected under DR-007 for their editor licences and runtime size.
+- **Consequences:** A trick costs a clip, a few kilobytes of JSON. The format lives in
+  `src/renderer/rig/`, with validation and tests that each rider has a clip for every trick
+  and bail id in the configuration. New part art needs a scale pass, and any vehicle joint
+  it moves (axles, pedals, head tube) measured into the skeleton. Clips do not depend on the
+  art, so regenerated parts (the bars, for one) change only the skeleton and the manifest.
+  Revisit if mesh deformation (DR-007's upgrade path) is adopted, since that changes what a
+  slot is.

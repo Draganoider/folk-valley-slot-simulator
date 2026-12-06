@@ -1,3 +1,4 @@
+import type { RiderDrawn } from './rig/rig-rider';
 import type { SceneView } from './view';
 
 /** What the scene is doing, for the UI and the browser tests to read. Never an input to play. */
@@ -16,6 +17,11 @@ export interface SceneSnapshot {
   readonly cardsSeen: readonly string[];
   /** Which renderer is drawing: Pixi, or the text-only stand-in when WebGL is unavailable. */
   readonly renderer: 'pixi' | 'none';
+  /**
+   * How the rider on screen was drawn (the rig with art, the rig as shapes, the standee or
+   * the placeholder) and the clip and progress the rig played; null with no rider on screen.
+   */
+  readonly rider: RiderDrawn | null;
 }
 
 /**
@@ -56,7 +62,7 @@ export class SceneRecorder {
     if (key !== null && this.seen.at(-1) !== key) this.seen.push(key);
   }
 
-  snapshot(renderer: SceneSnapshot['renderer']): SceneSnapshot {
+  snapshot(renderer: SceneSnapshot['renderer'], rider: RiderDrawn | null = null): SceneSnapshot {
     const view = this.view;
     return {
       phase: view === null ? 'idle' : view.done ? 'shown' : 'playing',
@@ -64,6 +70,7 @@ export class SceneRecorder {
       view,
       cardsSeen: [...this.seen],
       renderer,
+      rider,
     };
   }
 }

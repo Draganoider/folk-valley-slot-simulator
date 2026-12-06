@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FOLK_VALLEY_CONFIG, formatSeed, initialPlayerState, seedFromText, spin, type SpinResult } from '../../src/engine';
 import { buildTimeline, sceneAt, type Timeline, type TimelineEvent, type TimelineEventKind, type TimelineOptions } from '../../src/presentation';
+import { trickLift, TRICK_LIFT } from '../../src/renderer/trick-lift';
 import { BAIL_CUT_AT, viewAt } from '../../src/renderer/view';
 
 const CONFIG = FOLK_VALLEY_CONFIG;
@@ -89,7 +90,7 @@ describe('viewAt', () => {
     const air = viewAt(timeline, at(event(timeline, 'trick'), 0.5));
     expect(air.rider?.pose).toBe('air');
     expect(air.rider?.lift).toBeCloseTo(1, 1);
-    expect(air.rider?.clip).toEqual({ kind: 'trick', id: attempt.trickId, progress: expect.any(Number) });
+    expect(air.rider?.clip).toEqual({ kind: 'trick', id: attempt.trickId, progress: expect.any(Number), still: false });
 
     expect(viewAt(timeline, at(event(timeline, 'trick-land'), 0.5)).rider?.label).toBe('LANDED!');
 
@@ -98,6 +99,22 @@ describe('viewAt', () => {
     expect(viewAt(timeline, at(wild, 0.01)).wildReels[0]).toBe(attempt.kicker.reel);
     expect(viewAt(timeline, wild.start + wild.duration).wildReels).toEqual(attempt.wildReels);
     expect(viewAt(timeline, wild.start + wild.duration).rider).toBeNull();
+  });
+
+  it('keeps a ground trick on the ground: no jump arc and no spin, and a bail after it starts from the ground', () => {
+    const landed = timelineOf(SEEDS.landed);
+    const ground = () => 0;
+    const air = viewAt(landed, at(event(landed, 'trick'), 0.5), ground);
+    expect(air.rider?.lift).toBe(0);
+    expect(air.rider?.rotation).toBe(0);
+    expect(air.rider?.clip.id).toBe(firstSpin(SEEDS.landed).base.attempt!.trickId);
+
+    const hop = viewAt(landed, at(event(landed, 'trick'), 0.5), () => 0.12);
+    expect(hop.rider?.lift).toBeCloseTo(0.12, 2);
+
+    const bailed = timelineOf(SEEDS.bailed);
+    const falling = viewAt(bailed, at(event(bailed, 'bail-impact'), 0.05), ground);
+    expect(falling.rider?.lift).toBe(0);
   });
 
   it('outlines each ways win with its amount, then every win of the spin', () => {
@@ -232,5 +249,33 @@ describe('viewAt', () => {
       expect(end.card).toBeNull();
       expect(end.rider).toBeNull();
     }
+  });
+});
+
+describe('trick lift', () => {
+  const lift = trickLift(CONFIG);
+
+  it('launches the ramp disciplines and keeps flatland on the ground', () => {
+    for (const rider of CONFIG.riders) {
+      for (const trick of Object.values(CONFIG.cosmetics.tricks[rider.discipline]).flat()) {
+        const expected = TRICK_LIFT.trick?.[rider.discipline]?.[trick] ?? TRICK_LIFT.discipline[rider.discipline];
+        expect(lift(rider.id, trick), `${rider.id} ${trick}`).toBe(expected);
+      }
+    }
+    const flatland = CONFIG.riders.find((r) => r.discipline === 'flatland')!;
+    expect(lift(flatland.id, 'endo')).toBe(0);
+    expect(lift(flatland.id, 'cliffhanger')).toBeGreaterThan(0);
+    expect(lift(flatland.id, 'cliffhanger')).toBeLessThan(0.25);
+    const skate = CONFIG.riders.find((r) => r.discipline === 'skate')!;
+    expect(lift(skate.id, 'kickflip')).toBe(1);
+  });
+
+  it('follows the table, not the rider name, and clamps to 0..1', () => {
+    const custom = trickLift(CONFIG, { discipline: { bmx: 0.5, skate: 2, scooter: -1, flatland: 0 } });
+    const byDiscipline = (d: string) => CONFIG.riders.find((r) => r.discipline === d)!.id;
+    expect(custom(byDiscipline('bmx'), 'tailwhip')).toBe(0.5);
+    expect(custom(byDiscipline('skate'), 'ollie')).toBe(1);
+    expect(custom(byDiscipline('scooter'), 'tailwhip')).toBe(0);
+    expect(custom('nobody' as never, 'ollie')).toBe(1);
   });
 });

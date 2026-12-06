@@ -157,6 +157,45 @@ test.describe('with motion', () => {
     await expect(page.getByTestId('spin')).toBeEnabled();
   });
 
+  test('a rider beat draws the rider\'s rig playing the beat\'s clip, and no rig after the cut', async ({ page }) => {
+    // CI has no rider atlases, so the rig draws its parts as shapes there; with an atlas it draws art.
+    const rigModes = ['rig', 'rig-shapes'];
+    const landed = await startSpin(page, SEEDS.landed);
+    const attempt = landed.result.base.attempt!;
+    const trick = event(landed.timeline, 'trick');
+
+    let snap = await landed.to(mid(event(landed.timeline, 'trick-approach')));
+    expect(rigModes).toContain(snap.rider?.mode);
+    expect(snap.rider).toMatchObject({ rider: attempt.rider, clip: 'ride-in' });
+
+    snap = await landed.to(trick.start + Math.floor(trick.duration * 0.3));
+    expect(snap.rider).toMatchObject({ rider: attempt.rider, clip: attempt.trickId });
+    expect(snap.rider!.progress).toBeCloseTo(snap.view!.rider!.clip.progress, 5);
+    expect(snap.rider!.progress).toBeGreaterThan(0.25);
+    expect(snap.rider!.progress).toBeLessThan(0.35);
+
+    snap = await landed.to(mid(event(landed.timeline, 'trick-land')));
+    expect(snap.rider?.clip).toBe('land');
+
+    await page.getByTestId('skip').click();
+    await expect.poll(async () => (await snapshot(page)).phase).toBe('shown');
+    expect((await snapshot(page)).rider).toBeNull();
+  });
+
+  test('a bail\'s rig clip runs up to the cut-away and the rig is gone after it', async ({ page }) => {
+    const run = await startSpin(page, SEEDS.bailed);
+    const impact = event(run.timeline, 'bail-impact');
+
+    let snap = await run.to(impact.start + Math.floor(impact.duration * 0.2));
+    expect(snap.rider).toMatchObject({ rider: impact.rider, clip: impact.animationId });
+    // The clip spans the part of the beat before contact, so 20% of the beat is well into it.
+    expect(snap.rider!.progress).toBeGreaterThan(0.35);
+    expect(snap.rider!.progress).toBeLessThan(0.55);
+
+    snap = await run.to(impact.start + Math.floor(impact.duration * 0.6));
+    expect(snap.rider).toBeNull();
+  });
+
   test('a bail cuts away on contact, shows the scuffed card, the patch-up and the Scar Card mark', async ({ page }) => {
     const run = await startSpin(page, SEEDS.bailed);
     const timeline = run.timeline;

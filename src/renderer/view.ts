@@ -1,5 +1,6 @@
 import type { InjuryLevel, Position, RiderId, SymbolId } from '../engine';
 import { sceneAt, type SceneState, type SpinRef, type Timeline, type TimelineEvent, type TimelineEventKind } from '../presentation';
+import { SHIPPED_LIFT, type TrickLift } from './trick-lift';
 
 /**
  * What the scene draws at presentation time `t`: a pure function of the timeline and `t`
@@ -47,8 +48,13 @@ export interface RiderView {
   /** Where the ramp is along the lane: the Kicker's reel in the base game, the middle in the Session. */
   readonly rampX: number;
   readonly label: string;
-  /** The seam for DR-015's rig: which clip and how far through it. */
-  readonly clip: { readonly kind: 'approach' | 'trick' | 'land' | 'bail'; readonly id: string; readonly progress: number };
+  /**
+   * The seam for DR-015's rig: which clip and how far through it, 0 to 1. A bail's clip runs
+   * from the slip to the cut-away, so its progress is the part of the impact beat before
+   * `BAIL_CUT_AT`. `still` is true under reduced motion: the rig draws the clip's one still
+   * pose, faded like the placeholder, instead of the motion.
+   */
+  readonly clip: { readonly kind: 'approach' | 'trick' | 'land' | 'bail'; readonly id: string; readonly progress: number; readonly still: boolean };
 }
 
 export type CardTone = 'neutral' | 'good' | 'bad' | 'hurt';
@@ -152,10 +158,12 @@ interface SpinFold {
   kicker: Position | null;
   wins: Position[][];
   rampX: number;
+  /** The lift of the last trick begun (`trick-lift.ts`): a bail falls from that height. */
+  trickLift: number;
 }
 
-function foldSpin(timeline: Timeline, t: number): SpinFold {
-  const fold: SpinFold = { stops: [], kicker: null, wins: [], rampX: 0.5 };
+function foldSpin(timeline: Timeline, t: number, lift: TrickLift): SpinFold {
+  const fold: SpinFold = { stops: [], kicker: null, wins: [], rampX: 0.5, trickLift: 1 };
   for (const e of timeline.events) {
     if (e.start > t) break;
     switch (e.kind) {
@@ -171,6 +179,9 @@ function foldSpin(timeline: Timeline, t: number): SpinFold {
       case 'trick-approach':
         fold.kicker = e.kicker;
         fold.rampX = e.kicker === null ? 0.5 : (e.kicker.reel + 0.5) / timeline.reelCount;
+        break;
+      case 'trick':
+        fold.trickLift = lift(e.rider, e.trickId);
         break;
       case 'win-highlight':
         fold.wins.push([...e.positions]);
@@ -197,7 +208,8 @@ function uniquePositions(lists: readonly (readonly Position[])[]): Position[] {
   return out;
 }
 
-function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean): RiderView | null {
+function riderView(e: TimelineEvent, p: number, fold: SpinFold, reduced: boolean): RiderView | null {
+  const { rampX, trickLift } = fold;
   const base = { rampX };
   switch (e.kind) {
     case 'trick-approach':
@@ -210,7 +222,7 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
         rotation: 0,
         alpha: reduced ? clamp01(p * 2) : 1,
         label: `${name(e.rider)} rolls in`,
-        clip: { kind: 'approach', id: 'ride-in', progress: p },
+        clip: { kind: 'approach', id: 'ride-in', progress: p, still: reduced },
       };
     case 'trick': {
       const what = e.tier !== null ? humanise(e.tier) : `rung ${e.rung ?? 0}`;
@@ -219,11 +231,12 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
         rider: e.rider,
         pose: 'air',
         x: reduced ? rampX + 0.08 : rampX + 0.16 * p,
-        lift: reduced ? 1 : Math.sin(Math.PI * p),
-        rotation: reduced ? 0 : 2 * Math.PI * easeOut(p),
+        // A ground trick (flatland) keeps its wheels down; the placeholder spins only in the air.
+        lift: trickLift * (reduced ? 1 : Math.sin(Math.PI * p)),
+        rotation: reduced || trickLift < 1 ? 0 : 2 * Math.PI * easeOut(p),
         alpha: 1,
         label: `${humanise(e.trickId)} (${what})`,
-        clip: { kind: 'trick', id: e.trickId, progress: p },
+        clip: { kind: 'trick', id: e.trickId, progress: p, still: reduced },
       };
     }
     case 'trick-land':
@@ -236,7 +249,7 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
         rotation: 0,
         alpha: 1,
         label: 'LANDED!',
-        clip: { kind: 'land', id: e.trickId, progress: p },
+        clip: { kind: 'land', id: e.trickId, progress: p, still: reduced },
       };
     case 'bail-impact': {
       // The cut-away: the rider is drawn only before contact and the impact is never shown (DR-009).
@@ -246,11 +259,11 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
           rider: e.rider,
           pose: 'falling',
           x: rampX + 0.12,
-          lift: 0.4,
+          lift: 0.4 * trickLift,
           rotation: 0,
           alpha: clamp01(1 - p),
           label: 'BAIL!',
-          clip: { kind: 'bail', id: e.animationId, progress: p },
+          clip: { kind: 'bail', id: e.animationId, progress: p, still: true },
         };
       }
       if (p >= BAIL_CUT_AT) return null;
@@ -260,11 +273,11 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
         rider: e.rider,
         pose: 'falling',
         x: rampX + 0.16 + 0.06 * q,
-        lift: 0.6 * (1 - q),
+        lift: 0.6 * trickLift * (1 - q),
         rotation: 1.6 * q,
         alpha: 1,
         label: 'BAIL!',
-        clip: { kind: 'bail', id: e.animationId, progress: p },
+        clip: { kind: 'bail', id: e.animationId, progress: q, still: false },
       };
     }
     default:
@@ -367,11 +380,14 @@ function cardView(e: TimelineEvent, p: number, betLevel: number): CardView | nul
   }
 }
 
-/** The scene at presentation time `t`, clamped to the timeline. */
-export function viewAt(timeline: Timeline, time: number): SceneView {
+/**
+ * The scene at presentation time `t`, clamped to the timeline. `lift` says how high each
+ * trick leaves the ground (`trick-lift.ts`); the default is the shipped riders'.
+ */
+export function viewAt(timeline: Timeline, time: number, lift: TrickLift = SHIPPED_LIFT): SceneView {
   const t = Math.min(timeline.duration, Math.max(0, time));
   const scene = sceneAt(timeline, t);
-  const fold = foldSpin(timeline, t);
+  const fold = foldSpin(timeline, t, lift);
   const active = activeEvent(timeline, t);
   const p = active === null ? 1 : clamp01((t - active.start) / active.duration);
   const reduced = active?.motion === 'reduced' || timeline.options.reducedMotion;
@@ -422,7 +438,7 @@ export function viewAt(timeline: Timeline, time: number): SceneView {
     kicker: fold.kicker,
     highlights,
     winLabel,
-    rider: active === null ? null : riderView(active, p, fold.rampX, reduced),
+    rider: active === null ? null : riderView(active, p, fold, reduced),
     flash,
     card: active === null ? null : cardView(active, p, timeline.betLevel),
     scarCard: { ...scene.scarCard, change: active?.kind === 'scar-card' ? active.change : null },

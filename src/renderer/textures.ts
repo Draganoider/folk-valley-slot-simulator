@@ -1,6 +1,7 @@
 import { Assets, Spritesheet, Texture, type SpritesheetData } from 'pixi.js';
 import type { RiderId } from '../engine';
 import { assetPath, buildCatalogue, type AssetCatalogue } from './asset-catalogue';
+import type { AtlasState } from './rig/library';
 
 /**
  * Loads the shipped art for the scene. Vite lists every file under `src/assets/` at build
@@ -27,6 +28,7 @@ type Slot<T> = T | 'loading' | 'failed';
 export class TextureStore {
   private readonly textures = new Map<string, Slot<Texture>>();
   private readonly sheets = new Map<RiderId, Slot<Spritesheet>>();
+  private readonly names = new WeakMap<Spritesheet, ReadonlySet<string>>();
   private destroyed = false;
 
   constructor(
@@ -51,13 +53,38 @@ export class TextureStore {
 
   /** A named frame of a rider's atlas, once loaded; null when the rider has no atlas or no such frame. */
   frame(rider: RiderId, name: string): Texture | null {
+    const slot = this.sheet(rider);
+    return slot instanceof Spritesheet ? (slot.textures[name] ?? null) : null;
+  }
+
+  /** Where a rider's atlas is: not shipped, loading (started by this call), ready or failed. */
+  atlasState(rider: RiderId): AtlasState {
+    const slot = this.sheet(rider);
+    if (slot instanceof Spritesheet) return 'ready';
+    if (slot === 'loading') return 'loading';
+    return this.catalogue.riderAtlas(rider) === null ? 'missing' : 'failed';
+  }
+
+  /** The frame names of a rider's loaded atlas; null until it is ready. */
+  frameNames(rider: RiderId): ReadonlySet<string> | null {
+    const slot = this.sheet(rider);
+    if (!(slot instanceof Spritesheet)) return null;
+    let names = this.names.get(slot);
+    if (names === undefined) {
+      names = new Set(Object.keys(slot.textures));
+      this.names.set(slot, names);
+    }
+    return names;
+  }
+
+  /** The rider's sheet, starting its load on first use. */
+  private sheet(rider: RiderId): Slot<Spritesheet> | undefined {
     const slot = this.sheets.get(rider);
-    if (slot instanceof Spritesheet) return slot.textures[name] ?? null;
     if (slot === undefined) {
       const atlas = this.catalogue.riderAtlas(rider);
       if (atlas === null) {
         this.sheets.set(rider, 'failed');
-        return null;
+        return 'failed';
       }
       this.sheets.set(rider, 'loading');
       Assets.load<Texture>(atlas.image)
@@ -71,7 +98,7 @@ export class TextureStore {
           (error: unknown) => this.fail(atlas.image, error, () => this.sheets.set(rider, 'failed')),
         );
     }
-    return null;
+    return this.sheets.get(rider);
   }
 
   /** Stops calling back: the scene is gone. Loaded textures stay in Pixi's cache for the next scene. */

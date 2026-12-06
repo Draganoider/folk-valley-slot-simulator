@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "rider": "zip",
+  "height": 188,
+  "artScale": 0.6666666666666666,
+  "bones": [
+    {
+      "name": "root",
+      "parent": null
+    },
+    {
+      "name": "scooter",
+      "parent": "root",
+      "x": -32,
+      "y": -6
+    },
+    {
+      "name": "deck-whip",
+      "parent": "scooter",
+      "x": 64.4,
+      "y": -13.7
+    },
+    {
+      "name": "deck",
+      "parent": "deck-whip",
+      "x": -64.4,
+      "y": 13.7
+    },
+    {
+      "name": "wheel-rear",
+      "parent": "deck"
+    },
+    {
+      "name": "foot-target-far",
+      "parent": "deck",
+      "x": 14,
+      "y": -20
+    },
+    {
+      "name": "foot-target-near",
+      "parent": "deck",
+      "x": 40,
+      "y": -20
+    },
+    {
+      "name": "bars",
+      "parent": "scooter",
+      "x": 64.4,
+      "y": -13.7
+    },
+    {
+      "name": "hand-target-far",
+      "parent": "bars",
+      "x": 0.1,
+      "y": -62.3
+    },
+    {
+      "name": "hand-target-near",
+      "parent": "bars",
+      "x": 0.1,
+      "y": -62.3
+    },
+    {
+      "name": "wheel-front",
+      "parent": "scooter",
+      "x": 65.5
+    },
+    {
+      "name": "hips",
+      "parent": "root",
+      "x": -6,
+      "y": -94
+    },
+    {
+      "name": "torso",
+      "parent": "hips",
+      "rot": 32
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "x": 3,
+      "y": -57,
+      "rot": -24
+    },
+    {
+      "name": "arm-upper-far",
+      "parent": "torso",
+      "x": -1,
+      "y": -50,
+      "rot": -30
+    },
+    {
+      "name": "arm-fore-far",
+      "parent": "arm-upper-far",
+      "y": 30,
+      "rot": -10,
+      "length": 30
+    },
+    {
+      "name": "arm-upper-near",
+      "parent": "torso",
+      "x": 2,
+      "y": -50,
+      "rot": -30
+    },
+    {
+      "name": "arm-fore-near",
+      "parent": "arm-upper-near",
+      "y": 30,
+      "rot": -10,
+      "length": 30
+    },
+    {
+      "name": "leg-thigh-far",
+      "parent": "hips",
+      "x": -2
+    },
+    {
+      "name": "leg-shin-far",
+      "parent": "leg-thigh-far",
+      "y": 44,
+      "length": 44
+    },
+    {
+      "name": "foot-far",
+      "parent": "leg-shin-far",
+      "y": 44
+    },
+    {
+      "name": "leg-thigh-near",
+      "parent": "hips",
+      "x": 2
+    },
+    {
+      "name": "leg-shin-near",
+      "parent": "leg-thigh-near",
+      "y": 44,
+      "length": 44
+    },
+    {
+      "name": "foot-near",
+      "parent": "leg-shin-near",
+      "y": 44
+    }
+  ],
+  "frames": [
+    {
+      "name": "torso",
+      "box": [40, 64],
+      "anchor": [0.45, 0.9]
+    },
+    {
+      "name": "head-neutral",
+      "box": [34, 38],
+      "anchor": [0.4, 0.92]
+    },
+    {
+      "name": "head-grin",
+      "box": [34, 38],
+      "anchor": [0.4, 0.92]
+    },
+    {
+      "name": "head-wince",
+      "box": [34, 38],
+      "anchor": [0.4, 0.92]
+    },
+    {
+      "name": "arm-upper-near",
+      "box": [15, 36],
+      "anchor": [0.5, 0.1]
+    },
+    {
+      "name": "arm-upper-far",
+      "box": [15, 36],
+      "anchor": [0.5, 0.1]
+    },
+    {
+      "name": "arm-upper-raised",
+      "box": [16, 38],
+      "anchor": [0.5, 0.9],
+      "rot": 180
+    },
+    {
+      "name": "arm-fore-near",
+      "box": [13, 40],
+      "anchor": [0.5, 0.08]
+    },
+    {
+      "name": "arm-fore-far",
+      "box": [13, 40],
+      "anchor": [0.5, 0.08]
+    },
+    {
+      "name": "arm-fore-near-alt",
+      "box": [13, 40],
+      "anchor": [0.5, 0.08]
+    },
+    {
+      "name": "arm-fore-raised",
+      "box": [13, 40],
+      "anchor": [0.5, 0.92],
+      "rot": 180
+    },
+    {
+      "name": "leg-thigh-near",
+      "box": [20, 52],
+      "anchor": [0.5, 0.08]
+    },
+    {
+      "name": "leg-thigh-far",
+      "box": [20, 52],
+      "anchor": [0.5, 0.08]
+    },
+    {
+      "name": "leg-shin-near",
+      "box": [18, 52],
+      "anchor": [0.5, 0.08]
+    },
+    {
+      "name": "leg-shin-far",
+      "box": [18, 52],
+      "anchor": [0.5, 0.08]
+    },
+    {
+      "name": "foot-near",
+      "box": [30, 13],
+      "anchor": [0.3, 0.35]
+    },
+    {
+      "name": "foot-far",
+      "box": [30, 13],
+      "anchor": [0.3, 0.35]
+    },
+    {
+      "name": "deck-side",
+      "box": [73, 8],
+      "anchor": [0.07, 0.2]
+    },
+    {
+      "name": "deck-top",
+      "box": [80, 17],
+      "anchor": [0.5, 0.5]
+    },
+    {
+      "name": "bars",
+      "box": [6.7, 80],
+      "anchor": [0.456, 0.803]
+    },
+    {
+      "name": "wheel",
+      "box": [12, 12],
+      "anchor": [0.5, 0.5],
+      "shape": "circle"
+    }
+  ],
+  "slots": [
+    {
+      "name": "torso",
+      "bone": "torso",
+      "frame": "torso",
+      "color": 10265519
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "frame": "head-neutral",
+      "color": 12730636
+    },
+    {
+      "name": "arm-upper-near",
+      "bone": "arm-upper-near",
+      "frame": "arm-upper-near",
+      "color": 15845797
+    },
+    {
+      "name": "arm-fore-near",
+      "bone": "arm-fore-near",
+      "frame": "arm-fore-near",
+      "color": 15845797
+    },
+    {
+      "name": "arm-upper-far",
+      "bone": "arm-upper-far",
+      "frame": "arm-upper-far",
+      "color": 10265519,
+      "tint": 13684944
+    },
+    {
+      "name": "arm-fore-far",
+      "bone": "arm-fore-far",
+      "frame": "arm-fore-far",
+      "color": 10265519,
+      "tint": 13684944
+    },
+    {
+      "name": "leg-thigh-near",
+      "bone": "leg-thigh-near",
+      "frame": "leg-thigh-near",
+      "color": 3621201
+    },
+    {
+      "name": "leg-shin-near",
+      "bone": "leg-shin-near",
+      "frame": "leg-shin-near",
+      "color": 3621201
+    },
+    {
+      "name": "foot-near",
+      "bone": "foot-near",
+      "frame": "foot-near",
+      "color": 13751771
+    },
+    {
+      "name": "leg-thigh-far",
+      "bone": "leg-thigh-far",
+      "frame": "leg-thigh-far",
+      "color": 3621201,
+      "tint": 13684944
+    },
+    {
+      "name": "leg-shin-far",
+      "bone": "leg-shin-far",
+      "frame": "leg-shin-far",
+      "color": 3621201,
+      "tint": 13684944
+    },
+    {
+      "name": "foot-far",
+      "bone": "foot-far",
+      "frame": "foot-far",
+      "color": 13751771,
+      "tint": 13684944
+    },
+    {
+      "name": "wheel-rear",
+      "bone": "wheel-rear",
+      "frame": "wheel",
+      "color": 15067115
+    },
+    {
+      "name": "wheel-front",
+      "bone": "wheel-front",
+      "frame": "wheel",
+      "color": 15067115
+    },
+    {
+      "name": "bars",
+      "bone": "bars",
+      "frame": "bars",
+      "color": 10133930
+    },
+    {
+      "name": "deck",
+      "bone": "deck",
+      "frame": "deck-side",
+      "color": 4146768
+    }
+  ],
+  "order": ["arm-fore-far", "arm-upper-far", "leg-thigh-far", "leg-shin-far", "foot-far", "wheel-rear", "wheel-front", "bars", "deck", "leg-thigh-near", "leg-shin-near", "foot-near", "torso", "head", "arm-upper-near", "arm-fore-near"],
+  "ik": [
+    {
+      "name": "leg-far",
+      "upper": "leg-thigh-far",
+      "lower": "leg-shin-far",
+      "target": "foot-target-far",
+      "bend": -1,
+      "align": "foot-far"
+    },
+    {
+      "name": "leg-near",
+      "upper": "leg-thigh-near",
+      "lower": "leg-shin-near",
+      "target": "foot-target-near",
+      "bend": -1,
+      "align": "foot-near"
+    },
+    {
+      "name": "arm-far",
+      "upper": "arm-upper-far",
+      "lower": "arm-fore-far",
+      "target": "hand-target-far",
+      "bend": 1
+    },
+    {
+      "name": "arm-near",
+      "upper": "arm-upper-near",
+      "lower": "arm-fore-near",
+      "target": "hand-target-near",
+      "bend": 1
+    }
+  ]
+}

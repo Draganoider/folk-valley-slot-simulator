@@ -89,7 +89,7 @@ describe('viewAt', () => {
     const air = viewAt(timeline, at(event(timeline, 'trick'), 0.5));
     expect(air.rider?.pose).toBe('air');
     expect(air.rider?.lift).toBeCloseTo(1, 1);
-    expect(air.rider?.clip).toEqual({ kind: 'trick', id: attempt.trickId, progress: expect.any(Number) });
+    expect(air.rider?.clip).toEqual({ kind: 'trick', id: attempt.trickId, progress: expect.any(Number), still: false });
 
     expect(viewAt(timeline, at(event(timeline, 'trick-land'), 0.5)).rider?.label).toBe('LANDED!');
 

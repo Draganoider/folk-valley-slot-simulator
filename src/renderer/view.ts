@@ -47,8 +47,13 @@ export interface RiderView {
   /** Where the ramp is along the lane: the Kicker's reel in the base game, the middle in the Session. */
   readonly rampX: number;
   readonly label: string;
-  /** The seam for DR-015's rig: which clip and how far through it. */
-  readonly clip: { readonly kind: 'approach' | 'trick' | 'land' | 'bail'; readonly id: string; readonly progress: number };
+  /**
+   * The seam for DR-015's rig: which clip and how far through it, 0 to 1. A bail's clip runs
+   * from the slip to the cut-away, so its progress is the part of the impact beat before
+   * `BAIL_CUT_AT`. `still` is true under reduced motion: the rig draws the clip's one still
+   * pose, faded like the placeholder, instead of the motion.
+   */
+  readonly clip: { readonly kind: 'approach' | 'trick' | 'land' | 'bail'; readonly id: string; readonly progress: number; readonly still: boolean };
 }
 
 export type CardTone = 'neutral' | 'good' | 'bad' | 'hurt';
@@ -210,7 +215,7 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
         rotation: 0,
         alpha: reduced ? clamp01(p * 2) : 1,
         label: `${name(e.rider)} rolls in`,
-        clip: { kind: 'approach', id: 'ride-in', progress: p },
+        clip: { kind: 'approach', id: 'ride-in', progress: p, still: reduced },
       };
     case 'trick': {
       const what = e.tier !== null ? humanise(e.tier) : `rung ${e.rung ?? 0}`;
@@ -223,7 +228,7 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
         rotation: reduced ? 0 : 2 * Math.PI * easeOut(p),
         alpha: 1,
         label: `${humanise(e.trickId)} (${what})`,
-        clip: { kind: 'trick', id: e.trickId, progress: p },
+        clip: { kind: 'trick', id: e.trickId, progress: p, still: reduced },
       };
     }
     case 'trick-land':
@@ -236,7 +241,7 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
         rotation: 0,
         alpha: 1,
         label: 'LANDED!',
-        clip: { kind: 'land', id: e.trickId, progress: p },
+        clip: { kind: 'land', id: e.trickId, progress: p, still: reduced },
       };
     case 'bail-impact': {
       // The cut-away: the rider is drawn only before contact and the impact is never shown (DR-009).
@@ -250,7 +255,7 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
           rotation: 0,
           alpha: clamp01(1 - p),
           label: 'BAIL!',
-          clip: { kind: 'bail', id: e.animationId, progress: p },
+          clip: { kind: 'bail', id: e.animationId, progress: p, still: true },
         };
       }
       if (p >= BAIL_CUT_AT) return null;
@@ -264,7 +269,7 @@ function riderView(e: TimelineEvent, p: number, rampX: number, reduced: boolean)
         rotation: 1.6 * q,
         alpha: 1,
         label: 'BAIL!',
-        clip: { kind: 'bail', id: e.animationId, progress: p },
+        clip: { kind: 'bail', id: e.animationId, progress: q, still: false },
       };
     }
     default:

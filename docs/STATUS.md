@@ -1,8 +1,8 @@
 # Status
 
 Where the build stands: what has landed, what is still to do, and the groundwork beside it.
-The short version is in [`AGENTS.md`](../AGENTS.md); this page is the long one, kept out of
-that file because every agent loads `AGENTS.md` into every session.
+It is kept out of [`AGENTS.md`](../AGENTS.md), which only links here, because every agent
+loads `AGENTS.md` into every session.
 
 Update it when work lands on `test`.
 

@@ -18,6 +18,7 @@ Tool configuration lives in [`.claude/`](.claude/README.md):
 - `.claude/settings.json` — committed, team-wide. Sets `attribution.commit` and
   `attribution.pr` to empty strings, which is how the no-attribution rule is enforced for
   Claude Code specifically; other agents honour it by convention, and CI checks it.
-  Its `permissions` deny reading any `.env` and let read-only git, `gh`, hygiene-check and
-  release-check commands run without a prompt.
+  Its `permissions` deny reading any `.env` and the git commands that throw work away, and
+  ask before an edit to the files that decide what passes. Its Stop hook runs
+  `tools/ci/check.py`, so Claude cannot finish while the typecheck or unit tests fail.
 - `.claude/settings.local.json` — gitignored, personal overrides.

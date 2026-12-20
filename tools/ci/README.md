@@ -4,6 +4,7 @@
 |---|---|
 | `hygiene.py` | Every check CI runs, runnable on your machine: `python tools/ci/hygiene.py` checks what you have staged, `--list` names the checks, `--install-hook` runs them before every commit |
 | `release.py` | The mechanical steps of a release: `prepare`, `check`, `notes` ([`docs/RELEASING.md`](../../docs/RELEASING.md)) |
+| `check.py` | Hygiene plus the project's typecheck and unit tests, the one command that says a change is done: `python3 tools/ci/check.py`. Claude Code's Stop hook runs it (`--stop-hook`); in CI the `Engine` workflow's `Typecheck and unit tests` job runs the same commands |
 | `config.json` | What differs between projects |
 
 The scripts use the Python standard library only, so they run anywhere Python 3.11+ does.
@@ -24,6 +25,7 @@ The scripts use the Python standard library only, so they run anywhere Python 3.
 | `assets.binary_types` | The only binary file types that may be committed: compressed web formats. Anything else, a PSD or a raw WAV, stays in the ignored `art-source/` folder |
 | `assets.max_bytes` | The largest a committed binary may be. Without Git LFS, every binary stays in every clone forever (DR-001 in [`docs/PLAN.md`](../../docs/PLAN.md)) |
 | `assets.dir`, `assets.manifest` | The shipped-assets folder, and the provenance manifest every file in it must be listed in |
+| `checks` | The build and test commands `check.py` runs, in order: `[{"name": "Tests", "run": "npm test"}]`. An optional `windows` key replaces `run` on Windows. Keep them the same as the `Typecheck and unit tests` job in `.github/workflows/engine.yml` |
 | `release` | `null` when the repo does not release. Otherwise `branch`, `tag_prefix`, `changelog`, `version_files` (each `{"path", "pattern"}`, the pattern's first group being the version) and an optional `install_note`, where `{tag}` and `{version}` are filled in |
 
 ## The provenance manifest

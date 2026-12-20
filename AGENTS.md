@@ -19,6 +19,9 @@ are the way they are, so they are not relitigated from memory.
 New measurements and lessons go in [`docs/findings.md`](docs/findings.md) the day they are
 taken, negative results included.
 
+What has landed and what is still to do are in [`docs/STATUS.md`](docs/STATUS.md). Update it
+when work lands on `test`.
+
 ## Hard rules
 
 1. **Never commit secrets.** `.env` holds keys and is gitignored; `.env.example` is the
@@ -60,19 +63,17 @@ taken, negative results included.
    or reformat changes you did not make; report a needed change outside your task instead of
    making it silently.
 
-## Repo layout
+## Where things go
+
+Read the code for what each folder holds; this table only says where new things belong.
 
 | Path | Contents |
 |---|---|
-| `src/engine/` | The slot math: seeded RNG, reels, paytable, trick and bail features, RTP. Pure TypeScript (rule 5); [`src/engine/README.md`](src/engine/README.md) maps it |
-| `src/worker/` | *(planned)* The Web Worker that runs high-volume simulations |
-| `src/presentation/` | *(planned)* Turns a finished spin result into a timeline of tricks, bails and wins |
-| `src/renderer/` | *(planned)* The game scene; the rendering technology is decided in milestone 1 |
-| `src/ui/` | *(planned)* The application UI around the scene |
-| `src/assets/` | *(planned)* Shipped, compressed assets and `provenance.json`, the record of where each came from |
-| `tests/` | Unit tests (`npm test`); browser tests are planned |
+| `src/engine/` | The slot math. Pure TypeScript (rule 5); [`src/engine/README.md`](src/engine/README.md) maps it |
+| `src/assets/` | Shipped, compressed assets and `provenance.json`, the record of where each came from (rule 7) |
+| `tests/` | Unit tests (`npm test`), and browser tests in `tests/e2e/` (`npm run test:e2e`) |
 | `docs/` | Everything written down that is not code — [`docs/README.md`](docs/README.md) maps it |
-| `tools/ci/` | `hygiene.py`, every check CI runs, runnable on your machine; `release.py`, the mechanical steps of a release |
+| `tools/ci/` | `hygiene.py`, every check CI runs, runnable on your machine; `check.py`, hygiene plus the typecheck and unit tests, the one command that says a change is done; `release.py`, the mechanical steps of a release |
 
 ## Working conventions
 
@@ -89,24 +90,29 @@ the version by hand: `tools/ci/release.py prepare` moves every version file and 
 changelog together, and CI fails them disagreeing. Never push to `main` or push a tag unless
 the repository owner asked for that release.
 
-**Commits.** Explain *why*, not just *what*. Use an imperative subject ("Add the trick
-ladder to the bonus"), then a blank line and a body that says why the change was needed.
-This style applies here even where a personal or global commit-style setting says
-otherwise. No attribution trailers (rule 2).
+**Commits.** Explain *why*, not just *what*. Use an imperative subject of at most 72
+characters with no type prefix ("Add the trick ladder to the bonus"), and, when the diff
+does not show the reason, a blank line and a body that says why. No attribution trailers
+(rule 2).
 
 **Before opening a pull request:**
-- Typecheck, unit tests and browser tests pass: `npm run typecheck`, `npm test`, `npm run test:e2e`
+- Browser tests pass: `npm run test:e2e`. They are too slow for `check.py`, so CI's
+  `Build and browser tests` job runs them
 - A change to the math comes with a simulation run, recorded in `docs/findings.md`
 - Docs are updated in the same change, and a decision that costs more than an hour to
   reverse gets a decision record in `docs/PLAN.md`
 - Every new asset has its source and license in `src/assets/provenance.json`
 - No secrets and no generated files
 - `python tools/ci/hygiene.py` passes
+- `python3 tools/ci/check.py` passes: hygiene, typecheck and unit tests in one run, the same
+  commands CI's `Typecheck and unit tests` job runs and the command Claude Code's Stop hook
+  runs
 
 **Never merge a pull request with a failing CI check.** `Repo hygiene` runs
-[`tools/ci/hygiene.py`](tools/ci/hygiene.py), which says what each check catches and why;
-run it before committing, on what is staged. A red check is a blocker, not a warning. A rule
-in this file that a script can check belongs there too ([`tools/ci/README.md`](tools/ci/README.md)).
+[`tools/ci/hygiene.py`](tools/ci/hygiene.py), which says what each check catches and why,
+and `Engine` typechecks and tests the code, with the same commands as
+[`tools/ci/check.py`](tools/ci/check.py); run it before committing, on what is staged. A
+red check is a blocker, not a warning. A rule in this file that a script can check belongs there too ([`tools/ci/README.md`](tools/ci/README.md)).
 
 **Reviewing a pull request** follows [`REVIEWING.md`](REVIEWING.md): the checks in order,
 the four finding labels, and the summary template. A green check is not a review. An agent
@@ -118,17 +124,6 @@ renders, downloads, logs, drafts. Git ignores the folder, so it stays with the c
 where the user can find it, never in a tracked folder or a system temp directory. Give each
 topic a short `README.md` saying what is there. Anything worth keeping moves into the
 repository proper.
-
-## Current state
-
-Set up on 2026-10-18 with no game code yet; the `src/` folders in the layout are planned,
-not created. Milestone 1, game design research (mechanics, math targets, rendering and
-animation approach, art direction), is next. Until it closes, no framework or renderer is
-decided.
-
-What has merged and what is still to do are in [`docs/STATUS.md`](docs/STATUS.md). It is not
-loaded into every session, which is why it is not here. When work lands on `test`, update
-`docs/STATUS.md`, and this section only when a milestone opens or closes.
 
 ## Agent-specific configuration
 

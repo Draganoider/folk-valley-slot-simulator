@@ -8,6 +8,12 @@ While the version stays `0.x`, anything may change in any release.
 
 ## [Unreleased]
 
+### Added
+- `tools/ci/check.py` runs hygiene, the typecheck and the unit tests in one command, and
+  Claude Code's Stop hook runs it, so an agent cannot call work done while they fail. Claude
+  Code's settings now deny the git commands that throw work away and ask before edits to the
+  CI and settings files, and drop the old read-only allow list.
+
 ## [0.3.0] - 2026-11-27
 
 ### Added

@@ -23,6 +23,10 @@
     "binary_types": [".webp", ".avif", ".png", ".ogg", ".m4a", ".woff2"],
     "max_bytes": 1048576
   },
+  "checks": [
+    {"name": "Typecheck", "run": "npm run typecheck"},
+    {"name": "Unit tests", "run": "npm test"}
+  ],
   "release": {
     "branch": "main",
     "tag_prefix": "v",
